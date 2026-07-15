@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Où poser nos cartons ? — Paris & petite couronne</title>
+<style>
+:root{
+  --bg:#F4F7FB; --panel:#FFFFFF; --ink:#22303F; --mut:#7C8B9D; --line:#E2E8F1;
+  --mint:#00E1A8; --cyan:#00BDFF; --lav:#8B5CF6; --pink:#FF4FA3; --gold:#FFAA00; --shadow:rgba(30,50,80,.10);
+}
+[data-theme=dark]{
+  --bg:#0D1322; --panel:#141C30; --ink:#E9EFFA; --mut:#8B98B3; --line:#26314D;
+  --mint:#3DFFC2; --cyan:#4DE1FF; --lav:#C9A9FF; --pink:#FF7ACC; --gold:#FFDE59; --shadow:rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.45;transition:background .25s,color .25s}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;font-weight:700;letter-spacing:-.01em}
+header .sub{font-size:12px;color:var(--mut)}
+.hright{display:flex;gap:10px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-shrink:0}
+.seg button{border:0;background:var(--panel);padding:7px 16px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+.seg button.on{background:linear-gradient(120deg,var(--mint),var(--cyan));color:#0D1322}
+.seg.mini button{padding:5px 10px;font-size:12px}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;font-size:15px;cursor:pointer}
+main{display:grid;grid-template-columns:296px minmax(0,1fr) 330px;height:calc(100vh - 59px)}
+aside{background:var(--panel);overflow-y:auto;padding:14px 16px}
+#controls{border-right:1px solid var(--line)}
+#side{border-left:1px solid var(--line)}
+section{margin-bottom:14px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mut);margin:8px 0 3px;font-weight:500}
+label b{color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--mint);height:20px}
+.chk{display:flex;justify-content:flex-start;gap:8px;align-items:center;font-size:12.5px;color:var(--ink);margin-top:8px;cursor:pointer}
+.chk input{accent-color:var(--mint)}
+h4{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-bottom:7px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:5px 9px;font-size:12px;cursor:pointer;color:var(--ink)}
+.chips button.on{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 18%,var(--panel));font-weight:600}
+.hint{font-size:11px;color:var(--mut);margin-top:6px;line-height:1.45}
+.lrow{display:flex;align-items:center;gap:7px;margin-top:9px}
+.lrow .chk{margin:0;flex:1}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;box-shadow:0 0 6px var(--dc)}
+.lint{width:86px !important;flex-shrink:0}
+.src{font-size:10.5px;color:var(--mut);line-height:1.5;padding-top:2px}
+#mapwrap{position:relative;overflow:hidden}
+#map{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#map.dragging{cursor:grabbing}
+#zoomctl{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:4}
+#zoomctl button{width:32px;height:32px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-size:16px;cursor:pointer;color:var(--ink);box-shadow:0 2px 8px var(--shadow)}
+#zoomctl button:hover{border-color:var(--cyan)}
+.zone{stroke:var(--bg);stroke-width:.6;cursor:pointer}
+.zone:hover{filter:brightness(1.12) saturate(1.15)}
+.zone.gcore{stroke:var(--gold);stroke-width:5.5;paint-order:stroke;stroke-linejoin:round}
+.zone.sel{stroke:var(--ink);stroke-width:2.8;paint-order:stroke}
+.lbl{font-size:calc(9px * var(--tk,1));font-weight:600;fill:var(--ink);stroke:var(--bg);stroke-width:calc(2.6px * var(--tk,1));paint-order:stroke;text-anchor:middle;opacity:.92}
+.lms{scale:var(--tk,1)}
+.bmref{font-size:calc(8.5px * var(--tk,1))}
+#bmRetry{font:inherit;font-size:11px;font-weight:700;padding:1px 10px;border-radius:999px;border:1px solid #00B8D9;color:#00B8D9;background:transparent;cursor:pointer;margin-left:2px}
+.hood{font-size:calc(7.5px * var(--tk,1));font-style:italic;font-weight:600;fill:#7A6A9E;stroke:var(--bg);stroke-width:calc(2px * var(--tk,1));paint-order:stroke;text-anchor:middle;opacity:clamp(0, (0.88 - var(--tk,1)) * 3.5, 0.95);pointer-events:none}
+#rooms{display:flex;gap:6px;margin:6px 0 2px}
+#rooms button{flex:1;border:1.5px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:4px 0;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+#rooms button.on{border-color:#00B8D9;color:#00B8D9}
+#legend{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:11px;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;box-shadow:0 2px 10px var(--shadow)}
+#legend .grad{width:92px;height:9px;border-radius:5px;display:inline-block;vertical-align:-1px}
+#legend .sw{width:13px;height:9px;border-radius:3px;display:inline-block;vertical-align:-1px}
+#legend .ld{width:9px;height:9px;border-radius:50%;display:inline-block;vertical-align:-1px}
+#legend b{color:var(--ink)}
+#loading,#err{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:var(--bg);font-size:13.5px;color:var(--mut);text-align:center;padding:20px;z-index:5}
+#err button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:7px 16px;font-size:13px;cursor:pointer;font-weight:600;color:var(--ink)}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--mint);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#tip{position:fixed;display:none;z-index:10;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:12.5px;pointer-events:none;box-shadow:0 4px 16px var(--shadow);max-width:270px;line-height:1.5;color:var(--ink)}
+#tip .mut{color:var(--mut);font-size:11.5px}
+.est{color:var(--gold);font-size:11px;font-weight:600}
+.ok{color:var(--mint);font-size:11px;font-weight:600}
+#detail{border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:14px;background:var(--bg);position:relative}
+#detail.empty{color:var(--mut);font-size:12.5px;text-align:center;padding:20px 14px}
+#dclose{position:absolute;top:8px;right:8px;border:0;background:transparent;color:var(--mut);font-size:14px;cursor:pointer;padding:3px 6px;border-radius:5px}
+#dclose:hover{background:var(--line)}
+.dhead{display:flex;align-items:center;gap:7px;margin-bottom:4px;flex-wrap:wrap;padding-right:20px}
+.dhead h3{font-size:15px}
+.badge{font-size:10px;background:color-mix(in srgb,var(--cyan) 20%,var(--panel));color:var(--ink);border-radius:5px;padding:2px 6px;font-weight:700}
+.big{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:3px;background:linear-gradient(120deg,var(--mint),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut);font-size:12px}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--line);gap:10px}
+.kv span{color:var(--mut)}
+.kv b{text-align:right;font-variant-numeric:tabular-nums}
+.brow{display:flex;align-items:center;gap:8px;font-size:11.5px;margin-top:6px}
+.brow span{width:70px;color:var(--mut)}
+.brow em{font-style:normal;width:24px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.btrack{flex:1;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+.bfill{height:100%;border-radius:4px}
+#glist{list-style:none;counter-reset:g}
+#glist li{counter-increment:g;display:flex;flex-direction:column;padding:7px 10px 7px 32px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;cursor:pointer;position:relative;background:var(--panel)}
+#glist li:hover{border-color:var(--mint)}
+#glist li::before{content:counter(g);position:absolute;left:10px;top:8px;font-size:11px;font-weight:700;color:var(--gold)}
+#glist li b{font-size:12.5px}
+#glist li span{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+small{color:var(--mut);font-weight:400}
+@media (max-width:1020px){main{grid-template-columns:1fr;height:auto}#mapwrap{height:70vh}aside{border:0;border-bottom:1px solid var(--line)}}
+#glist li .btrack{margin-top:6px;flex:0 0 auto;height:5px}
+#crits{display:flex;flex-wrap:wrap;gap:6px}
+#crits button{border:1.5px solid var(--pc);color:var(--pc);background:transparent;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+#crits button.on{background:var(--pc);color:#fff;box-shadow:0 2px 8px -2px var(--pc)}
+#glist li.sel{border-color:var(--ink)}
+.ants{animation:ants 1.1s linear infinite}
+@keyframes ants{to{stroke-dashoffset:-12}}@keyframes bmsPulse{0%,100%{opacity:0.7}50%{opacity:0.25}}
+#tip .brow{margin-top:4px}
+body.cmp main{grid-template-columns:minmax(0,1fr) 560px}
+body.cmp #controls{display:none}
+body.cmp.showctl main{grid-template-columns:296px minmax(0,1fr) 560px}
+body.cmp.showctl #controls{display:block}
+#ctlBtn{display:none;position:absolute;top:10px;left:10px;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 2px 10px var(--shadow)}
+body.cmp #ctlBtn{display:block}
+#compare{display:none;margin-bottom:14px}
+body.cmp #compare{display:block}
+#cmpgrid{display:grid;gap:8px}
+.cmpcol{border:2px solid var(--cc);border-radius:11px;padding:10px;background:var(--bg);min-width:0}
+.cmpcol h3{font-size:13px;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.cmpcol h3 .cx{margin-left:auto;background:none;border:0;color:var(--mut);cursor:pointer;font-size:13px}
+.cmpcol .kv{font-size:11.5px}
+.cmpcol .brow span{flex:none;width:54px;font-size:10.5px}
+#cmpbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#cmpbar h4{margin:0}
+#cmpbar button{background:none;border:1px solid var(--line);border-radius:7px;padding:3px 9px;font-size:11px;color:var(--mut);cursor:pointer}
+.cmpbtn{position:absolute;right:8px;top:7px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font-size:10.5px;padding:2px 7px;color:var(--mut);cursor:pointer}
+.cmpbtn.in{background:var(--cc);border-color:var(--cc);color:#fff}
+#glist li{padding-right:76px}
+#ping{cursor:grab}
+#ping:active{cursor:grabbing}
+#ping .pdot{fill:#FF2D55;stroke:#fff;stroke-width:1.8}
+#ping .pring{fill:none;stroke:#FF2D55;stroke-width:2;stroke-dasharray:3 3;opacity:.9}
+#pinTip,#pinHint{display:block;margin-top:5px;color:var(--mut);font-size:11px;line-height:1.4}
+#pinHint a{color:inherit}
+.lm .lmi{pointer-events:none}.bms{animation:bmsPulse 1.8s ease-in-out infinite}
+.lm .lmt{font-size:7px;text-anchor:middle;fill:#4A5568;font-weight:700;letter-spacing:-.15px;paint-order:stroke;stroke:#FFFFFF;stroke-width:2.5px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🗺️ Où poser nos cartons ?</h1>
+    <p class="sub">Paris &amp; petite couronne · prix 2026 · pour tib &amp; Joana · V6.15</p>
+  </div>
+  <div class="hright">
+    <div class="seg">
+      <button id="m-achat" class="on">Acheter</button>
+      <button id="m-louer">Louer</button>
+    </div>
+    <button id="themeT" class="iconbtn" title="Mode nuit">🌙</button>
+  </div>
+</header>
+<main>
+  <aside id="controls">
+    <section id="ctl-achat">
+      <label>Budget achat <b id="budgetV">350 000 €</b></label>
+      <input type="range" id="budget" min="200000" max="500000" step="5000" value="350000">
+      <label class="chk"><input type="checkbox" id="frais" checked> Inclure frais de notaire (~7,5 %)</label>
+    </section>
+    <section id="ctl-louer" hidden>
+      <label>Budget loyer <b id="rentV">1 450 €/mois</b></label>
+      <input type="range" id="rent" min="800" max="2200" step="25" value="1450">
+      <label style="margin-top:8px">Type de logement</label>
+      <div id="rooms"><button data-r="t" class="on">Tous</button><button data-r="r1">Studio/T1</button><button data-r="r2">T2</button><button data-r="r3">T3</button></div>
+      <small>T1 ≈ +20 %, T3 ≈ −12 % vs loyer moyen (structure OLAP, approx.) · 🔒 = loyers encadrés (Paris, Plaine Commune, Est Ensemble)</small>
+    </section>
+    <section>
+      <label>Surface minimum <b id="minsurfV">40 m²</b></label>
+      <input type="range" id="minsurf" min="35" max="90" step="1" value="40">
+      <label>Temps max vers <span id="ctrName">Châtelet</span> <b id="maxcomV">15 min</b></label>
+      <input type="range" id="maxcom" min="10" max="60" step="5" value="15">
+      <small id="pinTip">📍 Glissez le repère rose sur la carte pour déplacer le centre.</small>
+      <small id="pinHint" hidden>Temps ~estimés depuis votre point (calibrés sur les temps réels vers Châtelet — approximation, le réseau reste en étoile). <a href="#" id="pinReset">↺ Recentrer sur Châtelet</a></small>
+    </section>
+    <section>
+      <h4>Granularité</h4>
+      <div class="seg mini" id="gran">
+        <button data-g="1">Communes</button>
+        <button data-g="4" class="on">×4</button>
+        <button data-g="8">×8</button>
+      </div>
+      <p class="hint">×4 / ×8 : chaque commune est découpée en secteurs, valeurs interpolées avec les communes voisines (indicatif).</p>
+    </section>
+    <section>
+      <h4>Fond de carte</h4>
+      <div class="chips" id="bases">
+        <button data-b="score" class="on">Score global</button>
+        <button data-b="surface">Surface possible</button>
+        <button data-b="prix">Prix au m²</button>
+        <button data-b="neutre">Communes</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="bmT" checked> Fond de carte (Seine, routes, repères)</label>
+      <label>Teinte communes <b id="pAlphaV">0 %</b></label>
+      <input type="range" id="pAlpha" min="0" max="60" step="5" value="0">
+    </section>
+    <section>
+      <h4>Golden zone</h4>
+      <label class="chk"><input type="checkbox" id="goldenT" checked> Afficher la golden zone</label>
+      <label>Intensité <b id="gopaV">70 %</b></label>
+      <input type="range" id="gopa" min="0" max="100" step="5" value="70">
+    </section>
+    <section>
+      <h4>Critères</h4>
+      <div id="crits"></div>
+      <p class="hint">Cliquez un critère : la carte se colore à plat selon ce critère (relatif). « Score global » revient à la synthèse pondérée (vert).</p>
+    </section>
+    <section id="weights">
+      <h4 id="wtitle">Pondération du score global</h4>
+      <div id="wsliders"></div>
+    </section>
+    <footer class="src" id="sources"></footer>
+  </aside>
+  <div id="mapwrap">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="zoomctl"><button id="zin" title="Zoomer">＋</button><button id="zout" title="Dézoomer">−</button><button id="zreset" title="Vue entière">⟲</button></div>
+    <div id="legend" hidden></div>
+    <button id="ctlBtn">⚙ Réglages</button>
+    <div id="loading"><div class="spin"></div>Chargement des contours des communes…<br><small>geo.api.gouv.fr · opendata.paris.fr</small></div>
+    <div id="err" hidden>
+      <div>Impossible de charger les contours de la carte.<br><small>Vérifiez la connexion internet, puis réessayez.</small></div>
+      <button id="retry">Réessayer</button>
+    </div>
+  </div>
+  <aside id="side">
+    <div id="compare"><div id="cmpbar"><h4>Comparer</h4><button id="cmpclear">Tout retirer</button></div><div id="cmpgrid"></div></div>
+    <div id="detail" class="empty">Survolez la carte, cliquez sur un secteur pour le détail. Re-cliquez (ou ✕) pour désélectionner.</div>
+    <h4>Golden zone — <span id="gcount">0</span> communes <small>(≥ surface min · ≤ temps max)</small></h4>
+    <ol id="glist"></ol>
+  </aside>
+</main>
+<div id="tip"></div>
+<script>
+window.DATA = {
+  updated: "12 juillet 2026",
+  sources: "Prix : MeilleursAgents/base BIEN Notaires (75 : juin 2026 · 93 : mai 2026 · 94 : juil. 2026 · 92 : début 2025) & JDN/Notaires mai 2026 (arrondissements). Loyers arrondissements & communes ~ : estimations Robert. Dynamique prix : évolutions 1 an Notaires du Grand Paris (T4 2025) + potentiel Grand Paris Express, indice approximatif. Loyers par typologie : structure OLAP approx. (T1 +20 %, T3 −12 %). Encadrement des loyers : Paris, Plaine Commune, Est Ensemble (en vigueur, plafonds par quartier/typologie).",
+  // c=code INSEE, n=nom, d=dept, b=prix achat €/m², r=loyer €/m²/mois, v=1 prix vérifié web / 0 estimation,
+  // inc=revenu médian k€/an/UC (approx), saf/sch/par/tra/cul=indices 0-100, com=minutes transit vers Châtelet, lig=lignes
+  zones: [
+{c:"75101",n:"Paris 1er",d:75,b:12238,r:36,v:1,inc:34,saf:60,sch:80,par:65,tra:95,cul:98,dyn:57,dynE:0.9,dynG:0,enc:1,com:2,lig:"M1·4·7·14 · RER A/B/D"},
+{c:"75102",n:"Paris 2e",d:75,b:11301,r:35.5,v:1,inc:32,saf:55,sch:75,par:25,tra:90,cul:90,dyn:58,dynE:1,dynG:0,enc:1,com:5,lig:"M3·8·9"},
+{c:"75103",n:"Paris 3e",d:75,b:11701,r:36,v:1,inc:33,saf:60,sch:80,par:35,tra:85,cul:92,dyn:52,dynE:0.2,dynG:0,enc:1,com:8,lig:"M3·11"},
+{c:"75104",n:"Paris 4e",d:75,b:12921,r:37,v:1,inc:34,saf:60,sch:80,par:55,tra:90,cul:95,dyn:53,dynE:0.3,dynG:0,enc:1,com:5,lig:"M1·11 · RER A"},
+{c:"75105",n:"Paris 5e",d:75,b:11604,r:35,v:1,inc:35,saf:70,sch:95,par:60,tra:85,cul:95,dyn:45,dynE:-0.3,dynG:0,enc:1,com:8,lig:"M7·10 · RER B"},
+{c:"75106",n:"Paris 6e",d:75,b:14323,r:37.5,v:1,inc:42,saf:75,sch:95,par:55,tra:85,cul:95,dyn:44,dynE:-0.5,dynG:0,enc:1,com:8,lig:"M4·10·12 · RER B"},
+{c:"75107",n:"Paris 7e",d:75,b:14112,r:36.5,v:1,inc:45,saf:78,sch:90,par:65,tra:80,cul:90,dyn:45,dynE:-0.5,dynG:0,enc:1,com:12,lig:"M8·12·13 · RER C"},
+{c:"75108",n:"Paris 8e",d:75,b:11445,r:35,v:1,inc:42,saf:60,sch:80,par:60,tra:90,cul:90,dyn:50,dynE:-0.1,dynG:0,enc:1,com:8,lig:"M1·9·13·14 · RER A"},
+{c:"75109",n:"Paris 9e",d:75,b:10666,r:34,v:1,inc:36,saf:55,sch:75,par:25,tra:88,cul:90,dyn:58,dynE:1,dynG:0,enc:1,com:8,lig:"M2·7·12"},
+{c:"75110",n:"Paris 10e",d:75,b:9222,r:33,v:1,inc:27,saf:45,sch:55,par:35,tra:90,cul:80,dyn:55,dynE:0.8,dynG:0,enc:1,com:8,lig:"M4·5·7 · RER B/D/E"},
+{c:"75111",n:"Paris 11e",d:75,b:9763,r:33.5,v:1,inc:29,saf:50,sch:60,par:30,tra:88,cul:85,dyn:56,dynE:0.8,dynG:0,enc:1,com:8,lig:"M1·3·5·8·9·11"},
+{c:"75112",n:"Paris 12e",d:75,b:8790,r:31.5,v:1,inc:30,saf:60,sch:70,par:90,tra:82,cul:75,dyn:54,dynE:0.4,dynG:0,enc:1,com:10,lig:"M1·6·8·14 · RER A/D"},
+{c:"75113",n:"Paris 13e",d:75,b:8368,r:31,v:1,inc:26,saf:55,sch:65,par:60,tra:82,cul:70,dyn:55,dynE:0.6,dynG:0,enc:1,com:12,lig:"M5·6·7·14 · RER C"},
+{c:"75114",n:"Paris 14e",d:75,b:9508,r:32,v:1,inc:30,saf:62,sch:75,par:70,tra:80,cul:75,dyn:56,dynE:0.8,dynG:0,enc:1,com:12,lig:"M4·6·13 · RER B"},
+{c:"75115",n:"Paris 15e",d:75,b:9318,r:32.5,v:1,inc:33,saf:68,sch:78,par:55,tra:80,cul:70,dyn:57,dynE:0.9,dynG:0,enc:1,com:15,lig:"M6·8·10·12 · T3a"},
+{c:"75116",n:"Paris 16e",d:75,b:10633,r:33,v:1,inc:42,saf:75,sch:88,par:90,tra:75,cul:80,dyn:49,dynE:-0.3,dynG:0,enc:1,com:15,lig:"M6·9·10 · RER C"},
+{c:"75117",n:"Paris 17e",d:75,b:10212,r:33,v:1,inc:34,saf:60,sch:72,par:55,tra:82,cul:75,dyn:52,dynE:0.2,dynG:0,enc:1,com:12,lig:"M2·3·13·14 · RER C"},
+{c:"75118",n:"Paris 18e",d:75,b:8798,r:31.5,v:1,inc:24,saf:42,sch:50,par:45,tra:80,cul:85,dyn:64,dynE:1.3,dynG:0,enc:1,com:15,lig:"M2·4·12·13"},
+{c:"75119",n:"Paris 19e",d:75,b:7880,r:29.5,v:1,inc:22,saf:45,sch:48,par:80,tra:75,cul:75,dyn:61,dynE:1,dynG:0,enc:1,com:15,lig:"M5·7·11 · T3b · RER E"},
+{c:"75120",n:"Paris 20e",d:75,b:8431,r:30.5,v:1,inc:23,saf:48,sch:52,par:55,tra:75,cul:78,dyn:62,dynE:1,dynG:0,enc:1,com:15,lig:"M2·3·9·11 · T3b"},
+{c:"92012",n:"Boulogne-Billancourt",d:92,b:8197,r:29.5,v:1,inc:34,saf:72,sch:80,par:85,tra:80,cul:65,dyn:70,dynE:2.1,dynG:0,enc:0,com:22,lig:"M9·10"},
+{c:"92050",n:"Nanterre",d:92,b:5030,r:22.5,v:1,inc:21,saf:50,sch:55,par:70,tra:75,cul:65,dyn:55,dynE:-1.4,dynG:1,enc:0,com:20,lig:"RER A/E · L"},
+{c:"92004",n:"Asnières-sur-Seine",d:92,b:6194,r:23.7,v:1,inc:28,saf:58,sch:62,par:55,tra:75,cul:45,dyn:12,dynE:-7.8,dynG:0,enc:0,com:18,lig:"M13 · L"},
+{c:"92026",n:"Courbevoie",d:92,b:6496,r:25.4,v:1,inc:32,saf:70,sch:70,par:60,tra:78,cul:50,dyn:22,dynE:-4.7,dynG:0,enc:0,com:18,lig:"M1 · L · T2"},
+{c:"92025",n:"Colombes",d:92,b:4714,r:22,v:1,inc:24,saf:48,sch:50,par:60,tra:60,cul:40,dyn:44,dynE:-1,dynG:0,enc:0,com:25,lig:"J · T1·T2"},
+{c:"92063",n:"Rueil-Malmaison",d:92,b:5612,r:22.8,v:1,inc:32,saf:72,sch:75,par:80,tra:70,cul:45,dyn:47,dynE:-0.6,dynG:0,enc:0,com:25,lig:"RER A"},
+{c:"92040",n:"Issy-les-Moulineaux",d:92,b:7491,r:28.1,v:1,inc:33,saf:75,sch:75,par:60,tra:82,cul:55,dyn:59,dynE:-0.8,dynG:1,enc:0,com:20,lig:"M12 · RER C · T2"},
+{c:"92044",n:"Levallois-Perret",d:92,b:8626,r:31,v:1,inc:35,saf:72,sch:75,par:50,tra:82,cul:50,dyn:42,dynE:-1.3,dynG:0,enc:0,com:15,lig:"M3 · L"},
+{c:"92051",n:"Neuilly-sur-Seine",d:92,b:9899,r:34,v:1,inc:45,saf:80,sch:85,par:85,tra:85,cul:55,dyn:88,dynE:6.1,dynG:0,enc:0,com:12,lig:"M1"},
+{c:"92002",n:"Antony",d:92,b:4908,r:21,v:1,inc:30,saf:68,sch:80,par:75,tra:65,cul:45,dyn:42,dynE:-1.3,dynG:0,enc:0,com:30,lig:"RER B"},
+{c:"92024",n:"Clichy",d:92,b:6726,r:27.1,v:1,inc:27,saf:50,sch:55,par:40,tra:80,cul:45,dyn:43,dynE:-1.1,dynG:0,enc:0,com:15,lig:"M13·14 · RER C · L"},
+{c:"92023",n:"Clamart",d:92,b:5367,r:21.9,v:1,inc:29,saf:65,sch:70,par:85,tra:60,cul:45,dyn:56,dynE:-1.3,dynG:1,enc:0,com:25,lig:"N · T6"},
+{c:"92049",n:"Montrouge",d:92,b:6988,r:27.1,v:1,inc:30,saf:68,sch:68,par:45,tra:82,cul:50,dyn:47,dynE:-0.6,dynG:0,enc:0,com:14,lig:"M4"},
+{c:"92073",n:"Suresnes",d:92,b:6616,r:26.6,v:1,inc:30,saf:70,sch:70,par:75,tra:65,cul:45,dyn:43,dynE:-1.1,dynG:0,enc:0,com:25,lig:"T2 · L/U"},
+{c:"92048",n:"Meudon",d:92,b:5404,r:22,v:1,inc:32,saf:72,sch:72,par:90,tra:62,cul:45,dyn:46,dynE:-0.7,dynG:0,enc:0,com:25,lig:"RER C · N · T6"},
+{c:"92062",n:"Puteaux",d:92,b:7613,r:27.6,v:1,inc:31,saf:68,sch:68,par:55,tra:78,cul:45,dyn:46,dynE:-0.7,dynG:0,enc:0,com:20,lig:"M1 · T2 · L/U"},
+{c:"92036",n:"Gennevilliers",d:92,b:4182,r:19.3,v:1,inc:17,saf:40,sch:40,par:50,tra:70,cul:35,dyn:55,dynE:-1.4,dynG:1,enc:0,com:25,lig:"M13 · RER C · T1"},
+{c:"92007",n:"Bagneux",d:92,b:4808,r:21.4,v:1,inc:21,saf:45,sch:48,par:50,tra:75,cul:40,dyn:61,dynE:-0.6,dynG:1,enc:0,com:20,lig:"M4·13"},
+{c:"92020",n:"Châtillon",d:92,b:5441,r:22.3,v:1,inc:28,saf:62,sch:62,par:50,tra:70,cul:40,dyn:60,dynE:-0.7,dynG:1,enc:0,com:20,lig:"M13 · T6"},
+{c:"92019",n:"Châtenay-Malabry",d:92,b:4622,r:20.8,v:1,inc:24,saf:55,sch:65,par:85,tra:55,cul:40,dyn:45,dynE:-0.8,dynG:0,enc:0,com:35,lig:"RER B · T10"},
+{c:"92046",n:"Malakoff",d:92,b:6300,r:26,v:0,inc:27,saf:60,sch:60,par:45,tra:75,cul:45,dyn:44,dynE:-1,dynG:0,enc:0,com:16,lig:"M13"},
+{c:"92075",n:"Vanves",d:92,b:6600,r:26.5,v:0,inc:30,saf:65,sch:65,par:45,tra:78,cul:42,dyn:45,dynE:-0.8,dynG:0,enc:0,com:16,lig:"M13 · N"},
+{c:"92078",n:"Villeneuve-la-Garenne",d:92,b:3800,r:19,v:0,inc:17,saf:35,sch:35,par:55,tra:55,cul:30,dyn:41,dynE:-1.4,dynG:0,enc:0,com:28,lig:"T1"},
+{c:"92009",n:"Bois-Colombes",d:92,b:6100,r:24,v:0,inc:32,saf:70,sch:68,par:45,tra:65,cul:38,dyn:42,dynE:-1.3,dynG:0,enc:0,com:20,lig:"J · L"},
+{c:"92035",n:"La Garenne-Colombes",d:92,b:6500,r:25,v:0,inc:33,saf:72,sch:68,par:45,tra:68,cul:38,dyn:47,dynE:-0.6,dynG:0,enc:0,com:20,lig:"L · T2"},
+{c:"92014",n:"Bourg-la-Reine",d:92,b:5900,r:23,v:0,inc:32,saf:75,sch:85,par:55,tra:70,cul:42,dyn:47,dynE:-0.6,dynG:0,enc:0,com:22,lig:"RER B"},
+{c:"92071",n:"Sceaux",d:92,b:6600,r:23.5,v:0,inc:36,saf:85,sch:92,par:90,tra:62,cul:55,dyn:41,dynE:-1.4,dynG:0,enc:0,com:28,lig:"RER B"},
+{c:"92032",n:"Fontenay-aux-Roses",d:92,b:5200,r:22,v:0,inc:27,saf:65,sch:70,par:60,tra:60,cul:40,dyn:44,dynE:-1,dynG:0,enc:0,com:28,lig:"RER B"},
+{c:"92060",n:"Le Plessis-Robinson",d:92,b:5300,r:22,v:0,inc:29,saf:70,sch:70,par:75,tra:55,cul:40,dyn:44,dynE:-1,dynG:0,enc:0,com:32,lig:"T6 · T10"},
+{c:"92033",n:"Garches",d:92,b:6300,r:24,v:0,inc:38,saf:80,sch:78,par:75,tra:58,cul:40,dyn:45,dynE:-0.8,dynG:0,enc:0,com:28,lig:"L"},
+{c:"92064",n:"Saint-Cloud",d:92,b:6800,r:25,v:0,inc:38,saf:78,sch:78,par:90,tra:65,cul:50,dyn:55,dynE:-1.4,dynG:1,enc:0,com:22,lig:"T2 · L/U"},
+{c:"92072",n:"Sèvres",d:92,b:6300,r:24,v:0,inc:34,saf:75,sch:75,par:80,tra:62,cul:48,dyn:42,dynE:-1.3,dynG:0,enc:0,com:25,lig:"M9 (pont) · T2 · N"},
+{c:"92022",n:"Chaville",d:92,b:5800,r:23,v:0,inc:33,saf:75,sch:72,par:85,tra:58,cul:40,dyn:41,dynE:-1.4,dynG:0,enc:0,com:28,lig:"L · N · U"},
+{c:"92077",n:"Ville-d'Avray",d:92,b:6300,r:23,v:0,inc:38,saf:82,sch:78,par:90,tra:50,cul:40,dyn:47,dynE:-0.6,dynG:0,enc:0,com:30,lig:"L (Sèvres–V.A.)"},
+{c:"92047",n:"Marnes-la-Coquette",d:92,b:7500,r:25,v:0,inc:48,saf:90,sch:80,par:95,tra:40,cul:30,dyn:45,dynE:-0.8,dynG:0,enc:0,com:35,lig:"L"},
+{c:"92076",n:"Vaucresson",d:92,b:6800,r:24,v:0,inc:44,saf:88,sch:78,par:90,tra:45,cul:32,dyn:46,dynE:-0.7,dynG:0,enc:0,com:32,lig:"L"},
+{c:"93066",n:"Saint-Denis",d:93,b:2728,r:18.3,v:1,inc:15.5,saf:25,sch:30,par:55,tra:85,cul:60,dyn:62,dynE:0.8,dynG:0,enc:1,com:15,lig:"M13·14 · RER B/D · T1·T8 · H"},
+{c:"93048",n:"Montreuil",d:93,b:6329,r:24.2,v:1,inc:22,saf:45,sch:50,par:55,tra:75,cul:70,dyn:76,dynE:3.2,dynG:0,enc:1,com:20,lig:"M9·11"},
+{c:"93005",n:"Aulnay-sous-Bois",d:93,b:3300,r:19.1,v:1,inc:18,saf:32,sch:38,par:60,tra:60,cul:35,dyn:54,dynE:-1.7,dynG:1,enc:0,com:28,lig:"RER B · K · T4"},
+{c:"93001",n:"Aubervilliers",d:93,b:3804,r:20.5,v:1,inc:14.5,saf:25,sch:30,par:40,tra:75,cul:45,dyn:57,dynE:-1.2,dynG:1,enc:1,com:18,lig:"M7·12"},
+{c:"93029",n:"Drancy",d:93,b:3120,r:19.6,v:1,inc:17,saf:35,sch:38,par:45,tra:55,cul:30,dyn:57,dynE:-1.2,dynG:1,enc:0,com:25,lig:"RER B · T11"},
+{c:"93051",n:"Noisy-le-Grand",d:93,b:4005,r:19.2,v:1,inc:22,saf:50,sch:55,par:65,tra:70,cul:45,dyn:51,dynE:-2.1,dynG:1,enc:0,com:25,lig:"RER A/E"},
+{c:"93031",n:"Épinay-sur-Seine",d:93,b:2732,r:19.9,v:1,inc:16.5,saf:30,sch:35,par:55,tra:60,cul:30,dyn:38,dynE:-2,dynG:0,enc:1,com:30,lig:"RER C/D · T8·T11 · H"},
+{c:"93055",n:"Pantin",d:93,b:5922,r:23.1,v:1,inc:21,saf:42,sch:45,par:55,tra:85,cul:60,dyn:62,dynE:1,dynG:0,enc:1,com:15,lig:"M5 · RER E · T3b"},
+{c:"93007",n:"Le Blanc-Mesnil",d:93,b:3344,r:19.3,v:1,inc:17,saf:32,sch:35,par:55,tra:50,cul:30,dyn:56,dynE:-1.4,dynG:1,enc:0,com:30,lig:"RER B · T4"},
+{c:"93010",n:"Bondy",d:93,b:2747,r:19,v:1,inc:16.5,saf:30,sch:35,par:45,tra:60,cul:30,dyn:38,dynE:-2,dynG:0,enc:1,com:25,lig:"RER E · T4"},
+{c:"93008",n:"Bobigny",d:93,b:3292,r:19.7,v:1,inc:15,saf:30,sch:32,par:45,tra:65,cul:45,dyn:57,dynE:-1.2,dynG:1,enc:1,com:25,lig:"M5 · T1"},
+{c:"93071",n:"Sevran",d:93,b:2553,r:19,v:1,inc:15.5,saf:28,sch:32,par:60,tra:55,cul:25,dyn:57,dynE:-1.2,dynG:1,enc:0,com:30,lig:"RER B · K"},
+{c:"93070",n:"Saint-Ouen-sur-Seine",d:93,b:6137,r:24.5,v:1,inc:20,saf:42,sch:45,par:55,tra:88,cul:55,dyn:58,dynE:0,dynG:0,enc:1,com:15,lig:"M13·14 · RER C"},
+{c:"93064",n:"Rosny-sous-Bois",d:93,b:3666,r:19.9,v:1,inc:20,saf:45,sch:48,par:50,tra:68,cul:35,dyn:43,dynE:-1.2,dynG:0,enc:0,com:25,lig:"RER E · M11 · T1"},
+{c:"93046",n:"Livry-Gargan",d:93,b:2797,r:18.4,v:1,inc:20,saf:40,sch:42,par:55,tra:45,cul:28,dyn:39,dynE:-1.8,dynG:0,enc:0,com:35,lig:"T4"},
+{c:"93053",n:"Noisy-le-Sec",d:93,b:3409,r:19.7,v:1,inc:17.5,saf:35,sch:38,par:45,tra:65,cul:30,dyn:39,dynE:-1.8,dynG:0,enc:1,com:22,lig:"RER E · T1 · M11"},
+{c:"93027",n:"La Courneuve",d:93,b:3135,r:18.8,v:1,inc:14,saf:25,sch:28,par:60,tra:65,cul:30,dyn:55,dynE:-1.6,dynG:1,enc:1,com:20,lig:"M7 · RER B · T1"},
+{c:"93032",n:"Gagny",d:93,b:3074,r:18.6,v:1,inc:21,saf:45,sch:50,par:60,tra:50,cul:28,dyn:39,dynE:-1.8,dynG:0,enc:0,com:30,lig:"RER E"},
+{c:"93072",n:"Stains",d:93,b:2644,r:18.8,v:1,inc:15,saf:28,sch:30,par:50,tra:50,cul:25,dyn:37,dynE:-2.1,dynG:0,enc:1,com:30,lig:"T11 · RER D"},
+{c:"93006",n:"Bagnolet",d:93,b:5610,r:22.7,v:1,inc:19.5,saf:40,sch:42,par:45,tra:70,cul:50,dyn:41,dynE:-1.6,dynG:0,enc:1,com:18,lig:"M3"},
+{c:"93045",n:"Les Lilas",d:93,b:6400,r:24.5,v:0,inc:27,saf:55,sch:58,par:45,tra:75,cul:55,dyn:38,dynE:-2,dynG:0,enc:1,com:18,lig:"M11"},
+{c:"93061",n:"Le Pré-Saint-Gervais",d:93,b:5900,r:24,v:0,inc:22,saf:50,sch:52,par:40,tra:75,cul:48,dyn:40,dynE:-1.7,dynG:0,enc:1,com:18,lig:"M11 · M5"},
+{c:"93063",n:"Romainville",d:93,b:4800,r:21.5,v:0,inc:20,saf:45,sch:48,par:50,tra:70,cul:45,dyn:42,dynE:-1.4,dynG:0,enc:1,com:22,lig:"M11 (2024)"},
+{c:"93077",n:"Villemomble",d:93,b:3600,r:19.5,v:0,inc:23,saf:50,sch:55,par:50,tra:55,cul:30,dyn:42,dynE:-1.4,dynG:0,enc:0,com:28,lig:"RER E"},
+{c:"93062",n:"Le Raincy",d:93,b:4300,r:20,v:0,inc:30,saf:70,sch:80,par:55,tra:55,cul:38,dyn:41,dynE:-1.6,dynG:0,enc:0,com:28,lig:"RER E"},
+{c:"93049",n:"Neuilly-Plaisance",d:93,b:3900,r:20,v:0,inc:24,saf:55,sch:55,par:60,tra:60,cul:30,dyn:42,dynE:-1.4,dynG:0,enc:0,com:25,lig:"RER A"},
+{c:"93050",n:"Neuilly-sur-Marne",d:93,b:3200,r:19.5,v:0,inc:19,saf:42,sch:45,par:65,tra:45,cul:28,dyn:43,dynE:-1.2,dynG:0,enc:0,com:35,lig:"Bus · RER A (proche) · futur M11"},
+{c:"93047",n:"Montfermeil",d:93,b:2900,r:18.5,v:0,inc:16.5,saf:30,sch:32,par:60,tra:40,cul:25,dyn:54,dynE:-1.7,dynG:1,enc:0,com:40,lig:"T4 · futur M16"},
+{c:"93014",n:"Clichy-sous-Bois",d:93,b:2300,r:17.5,v:0,inc:13.5,saf:25,sch:28,par:55,tra:40,cul:22,dyn:56,dynE:-1.4,dynG:1,enc:0,com:40,lig:"T4"},
+{c:"93078",n:"Villepinte",d:93,b:2900,r:18.5,v:0,inc:17,saf:32,sch:35,par:60,tra:55,cul:25,dyn:43,dynE:-1.2,dynG:0,enc:0,com:32,lig:"RER B"},
+{c:"93073",n:"Tremblay-en-France",d:93,b:2900,r:18,v:0,inc:18,saf:35,sch:38,par:65,tra:50,cul:25,dyn:38,dynE:-2,dynG:0,enc:0,com:35,lig:"RER B"},
+{c:"93013",n:"Le Bourget",d:93,b:3300,r:19,v:0,inc:17.5,saf:35,sch:38,par:45,tra:60,cul:30,dyn:55,dynE:-1.6,dynG:1,enc:0,com:25,lig:"RER B · futur M16/17"},
+{c:"93030",n:"Dugny",d:93,b:2800,r:18,v:0,inc:15.5,saf:30,sch:32,par:55,tra:40,cul:22,dyn:37,dynE:-2.1,dynG:0,enc:0,com:35,lig:"T11"},
+{c:"93059",n:"Pierrefitte-sur-Seine",d:93,b:2800,r:18.5,v:0,inc:15.5,saf:28,sch:30,par:45,tra:55,cul:25,dyn:38,dynE:-2,dynG:0,enc:1,com:30,lig:"RER D · T5"},
+{c:"93079",n:"Villetaneuse",d:93,b:2700,r:18,v:0,inc:15,saf:28,sch:30,par:50,tra:55,cul:25,dyn:37,dynE:-2.1,dynG:0,enc:1,com:32,lig:"T8 · T11"},
+{c:"93039",n:"L'Île-Saint-Denis",d:93,b:3600,r:19.5,v:0,inc:16,saf:32,sch:35,par:60,tra:55,cul:30,dyn:39,dynE:-1.8,dynG:0,enc:1,com:25,lig:"T1 · RER C/D (proches)"},
+{c:"93033",n:"Gournay-sur-Marne",d:93,b:3800,r:19.5,v:0,inc:28,saf:75,sch:60,par:65,tra:35,cul:25,dyn:40,dynE:-1.7,dynG:0,enc:0,com:38,lig:"Bus · RER A/E (proches)"},
+{c:"93074",n:"Vaujours",d:93,b:2800,r:18,v:0,inc:20,saf:45,sch:42,par:60,tra:30,cul:20,dyn:39,dynE:-1.8,dynG:0,enc:0,com:42,lig:"Bus"},
+{c:"93015",n:"Coubron",d:93,b:3000,r:18,v:0,inc:24,saf:75,sch:50,par:70,tra:25,cul:20,dyn:43,dynE:-1.2,dynG:0,enc:0,com:45,lig:"Bus"},
+{c:"93057",n:"Les Pavillons-sous-Bois",d:93,b:3200,r:19,v:0,inc:20,saf:40,sch:42,par:50,tra:50,cul:28,dyn:43,dynE:-1.2,dynG:0,enc:0,com:30,lig:"T4 · RER E (Gargan)"},
+{c:"94081",n:"Vitry-sur-Seine",d:94,b:3903,r:20.4,v:1,inc:17,saf:38,sch:40,par:55,tra:65,cul:40,dyn:62,dynE:-0.3,dynG:1,enc:0,com:22,lig:"RER C · T9 · M15 (fin 2026)"},
+{c:"94028",n:"Créteil",d:94,b:3911,r:20.1,v:1,inc:19,saf:40,sch:45,par:70,tra:70,cul:50,dyn:58,dynE:1,dynG:0,enc:0,com:28,lig:"M8 · futur M15"},
+{c:"94017",n:"Champigny-sur-Marne",d:94,b:3616,r:20.1,v:1,inc:20,saf:42,sch:45,par:60,tra:50,cul:35,dyn:61,dynE:-0.4,dynG:1,enc:0,com:32,lig:"Bus · futur M15"},
+{c:"94068",n:"Saint-Maur-des-Fossés",d:94,b:5573,r:21.6,v:1,inc:33,saf:80,sch:85,par:75,tra:65,cul:40,dyn:55,dynE:0.8,dynG:0,enc:0,com:25,lig:"RER A"},
+{c:"94041",n:"Ivry-sur-Seine",d:94,b:5102,r:24.3,v:1,inc:18,saf:40,sch:42,par:50,tra:78,cul:55,dyn:50,dynE:0,dynG:0,enc:0,com:15,lig:"M7 · RER C · T9"},
+{c:"94076",n:"Villejuif",d:94,b:4918,r:23.3,v:1,inc:20,saf:45,sch:48,par:55,tra:85,cul:40,dyn:64,dynE:0,dynG:1,enc:0,com:18,lig:"M7·14 · futur M15"},
+{c:"94046",n:"Maisons-Alfort",d:94,b:5482,r:23.2,v:1,inc:27,saf:65,sch:68,par:60,tra:78,cul:42,dyn:55,dynE:0.8,dynG:0,enc:0,com:18,lig:"M8 · RER D"},
+{c:"94033",n:"Fontenay-sous-Bois",d:94,b:6122,r:23.6,v:1,inc:26,saf:60,sch:62,par:65,tra:75,cul:45,dyn:49,dynE:-0.1,dynG:0,enc:0,com:18,lig:"RER A/E"},
+{c:"94080",n:"Vincennes",d:94,b:9186,r:29.1,v:1,inc:34,saf:78,sch:82,par:85,tra:88,cul:65,dyn:60,dynE:1.2,dynG:0,enc:0,com:12,lig:"M1 · RER A"},
+{c:"94002",n:"Alfortville",d:94,b:4955,r:22.9,v:1,inc:21,saf:48,sch:50,par:50,tra:68,cul:35,dyn:53,dynE:0.4,dynG:0,enc:0,com:18,lig:"RER D"},
+{c:"94022",n:"Choisy-le-Roi",d:94,b:3681,r:20.3,v:1,inc:18,saf:38,sch:42,par:55,tra:62,cul:32,dyn:52,dynE:0.3,dynG:0,enc:0,com:25,lig:"RER C · T9"},
+{c:"94058",n:"Le Perreux-sur-Marne",d:94,b:5091,r:23.1,v:1,inc:30,saf:70,sch:72,par:65,tra:65,cul:35,dyn:53,dynE:0.4,dynG:0,enc:0,com:22,lig:"RER A/E"},
+{c:"94078",n:"Villeneuve-Saint-Georges",d:94,b:2669,r:19.1,v:1,inc:15.5,saf:28,sch:32,par:50,tra:55,cul:25,dyn:52,dynE:0.3,dynG:0,enc:0,com:30,lig:"RER D"},
+{c:"94052",n:"Nogent-sur-Marne",d:94,b:6138,r:25.1,v:1,inc:32,saf:72,sch:75,par:80,tra:70,cul:48,dyn:47,dynE:-0.4,dynG:0,enc:0,com:18,lig:"RER A/E"},
+{c:"94018",n:"Charenton-le-Pont",d:94,b:7697,r:27.4,v:1,inc:33,saf:70,sch:72,par:65,tra:80,cul:48,dyn:48,dynE:-0.3,dynG:0,enc:0,com:12,lig:"M8"},
+{c:"94038",n:"L'Haÿ-les-Roses",d:94,b:4257,r:20.1,v:1,inc:23,saf:55,sch:55,par:70,tra:50,cul:32,dyn:47,dynE:-0.4,dynG:0,enc:0,com:30,lig:"Bus TVM · M14 (Thiais proche)"},
+{c:"94016",n:"Cachan",d:94,b:5337,r:21.8,v:1,inc:24,saf:58,sch:62,par:60,tra:68,cul:40,dyn:67,dynE:0.4,dynG:1,enc:0,com:20,lig:"RER B"},
+{c:"94073",n:"Thiais",d:94,b:3879,r:19.3,v:1,inc:22,saf:48,sch:50,par:55,tra:62,cul:30,dyn:61,dynE:-0.4,dynG:1,enc:0,com:28,lig:"T7 · TVM · M14 (bord)"},
+{c:"94079",n:"Villiers-sur-Marne",d:94,b:3900,r:20.1,v:1,inc:21,saf:45,sch:48,par:55,tra:55,cul:30,dyn:67,dynE:0.4,dynG:1,enc:0,com:30,lig:"RER E"},
+{c:"94034",n:"Fresnes",d:94,b:3492,r:18.9,v:1,inc:22,saf:45,sch:48,par:60,tra:45,cul:28,dyn:50,dynE:0,dynG:0,enc:0,com:35,lig:"TVM · RER B (proche)"},
+{c:"94067",n:"Saint-Mandé",d:94,b:8600,r:29,v:0,inc:36,saf:80,sch:82,par:80,tra:85,cul:55,dyn:48,dynE:-0.3,dynG:0,enc:0,com:10,lig:"M1"},
+{c:"94042",n:"Joinville-le-Pont",d:94,b:5200,r:23,v:0,inc:27,saf:65,sch:65,par:70,tra:70,cul:35,dyn:51,dynE:0.1,dynG:0,enc:0,com:20,lig:"RER A"},
+{c:"94015",n:"Bry-sur-Marne",d:94,b:4700,r:21.5,v:0,inc:29,saf:68,sch:68,par:65,tra:60,cul:32,dyn:66,dynE:0.3,dynG:1,enc:0,com:28,lig:"RER A/E"},
+{c:"94037",n:"Gentilly",d:94,b:5200,r:23.5,v:0,inc:21,saf:48,sch:50,par:45,tra:70,cul:40,dyn:53,dynE:0.4,dynG:0,enc:0,com:15,lig:"RER B · T3a (porte)"},
+{c:"94043",n:"Le Kremlin-Bicêtre",d:94,b:5400,r:24,v:0,inc:22,saf:50,sch:52,par:40,tra:78,cul:40,dyn:66,dynE:0.3,dynG:1,enc:0,com:14,lig:"M7·14"},
+{c:"94003",n:"Arcueil",d:94,b:5100,r:22.5,v:0,inc:23,saf:52,sch:55,par:55,tra:68,cul:38,dyn:61,dynE:-0.4,dynG:1,enc:0,com:18,lig:"RER B"},
+{c:"94021",n:"Chevilly-Larue",d:94,b:4000,r:20,v:0,inc:20,saf:45,sch:48,par:55,tra:55,cul:28,dyn:65,dynE:0.1,dynG:1,enc:0,com:30,lig:"T7 · M14 (proche)"},
+{c:"94065",n:"Rungis",d:94,b:4200,r:20,v:0,inc:26,saf:60,sch:58,par:55,tra:55,cul:25,dyn:67,dynE:0.4,dynG:1,enc:0,com:30,lig:"RER C · T7 · M14"},
+{c:"94054",n:"Orly",d:94,b:3300,r:19.5,v:0,inc:16.5,saf:35,sch:38,par:50,tra:60,cul:25,dyn:63,dynE:-0.1,dynG:1,enc:0,com:30,lig:"M14 · RER C · T7"},
+{c:"94077",n:"Villeneuve-le-Roi",d:94,b:3000,r:19,v:0,inc:20,saf:40,sch:42,par:55,tra:45,cul:22,dyn:51,dynE:0.1,dynG:0,enc:0,com:35,lig:"RER C"},
+{c:"94001",n:"Ablon-sur-Seine",d:94,b:3200,r:19,v:0,inc:22,saf:55,sch:50,par:55,tra:45,cul:22,dyn:52,dynE:0.3,dynG:0,enc:0,com:35,lig:"RER C"},
+{c:"94074",n:"Valenton",d:94,b:2700,r:18.5,v:0,inc:16,saf:30,sch:35,par:55,tra:40,cul:22,dyn:48,dynE:-0.3,dynG:0,enc:0,com:35,lig:"RER D (proche)"},
+{c:"94044",n:"Limeil-Brévannes",d:94,b:3200,r:19.5,v:0,inc:19,saf:40,sch:45,par:60,tra:40,cul:25,dyn:53,dynE:0.4,dynG:0,enc:0,com:38,lig:"Bus"},
+{c:"94004",n:"Boissy-Saint-Léger",d:94,b:3100,r:19,v:0,inc:22,saf:48,sch:50,par:75,tra:55,cul:25,dyn:48,dynE:-0.3,dynG:0,enc:0,com:32,lig:"RER A"},
+{c:"94071",n:"Sucy-en-Brie",d:94,b:3900,r:20,v:0,inc:29,saf:70,sch:70,par:75,tra:55,cul:28,dyn:52,dynE:0.3,dynG:0,enc:0,com:32,lig:"RER A"},
+{c:"94055",n:"Ormesson-sur-Marne",d:94,b:3800,r:20,v:0,inc:28,saf:70,sch:65,par:65,tra:35,cul:22,dyn:50,dynE:0,dynG:0,enc:0,com:40,lig:"Bus"},
+{c:"94019",n:"Chennevières-sur-Marne",d:94,b:3500,r:19.5,v:0,inc:22,saf:50,sch:52,par:60,tra:35,cul:25,dyn:49,dynE:-0.1,dynG:0,enc:0,com:38,lig:"Bus"},
+{c:"94060",n:"La Queue-en-Brie",d:94,b:3300,r:19,v:0,inc:24,saf:55,sch:55,par:70,tra:30,cul:20,dyn:48,dynE:-0.3,dynG:0,enc:0,com:42,lig:"Bus"},
+{c:"94059",n:"Le Plessis-Trévise",d:94,b:3800,r:20,v:0,inc:26,saf:62,sch:60,par:60,tra:35,cul:22,dyn:47,dynE:-0.4,dynG:0,enc:0,com:40,lig:"Bus · RER E (proche)"},
+{c:"94053",n:"Noiseau",d:94,b:3700,r:19,v:0,inc:28,saf:72,sch:60,par:70,tra:25,cul:18,dyn:48,dynE:-0.3,dynG:0,enc:0,com:45,lig:"Bus"},
+{c:"94048",n:"Marolles-en-Brie",d:94,b:3300,r:18.5,v:0,inc:26,saf:75,sch:60,par:80,tra:25,cul:18,dyn:50,dynE:0,dynG:0,enc:0,com:45,lig:"Bus"},
+{c:"94070",n:"Santeny",d:94,b:3600,r:18.5,v:0,inc:29,saf:78,sch:60,par:80,tra:20,cul:18,dyn:51,dynE:0.1,dynG:0,enc:0,com:48,lig:"Bus"},
+{c:"94075",n:"Villecresnes",d:94,b:3600,r:19,v:0,inc:28,saf:72,sch:60,par:75,tra:25,cul:20,dyn:49,dynE:-0.1,dynG:0,enc:0,com:45,lig:"Bus"},
+{c:"94047",n:"Mandres-les-Roses",d:94,b:3200,r:18.5,v:0,inc:26,saf:75,sch:58,par:80,tra:20,cul:18,dyn:49,dynE:-0.1,dynG:0,enc:0,com:50,lig:"Bus"},
+{c:"94056",n:"Périgny",d:94,b:3100,r:18,v:0,inc:27,saf:78,sch:55,par:80,tra:15,cul:15,dyn:51,dynE:0.1,dynG:0,enc:0,com:52,lig:"Bus"},
+{c:"94011",n:"Bonneuil-sur-Marne",d:94,b:2900,r:18.5,v:0,inc:16,saf:32,sch:35,par:55,tra:40,cul:22,dyn:48,dynE:-0.3,dynG:0,enc:0,com:35,lig:"Bus · RER A (proche)"},
+{c:"94069",n:"Saint-Maurice",d:94,b:6000,r:25,v:0,inc:30,saf:68,sch:65,par:75,tra:65,cul:35,dyn:50,dynE:0,dynG:0,enc:0,com:15,lig:"M8 (Charenton) · Bus"}
+  ]
+};
+
+</script>
+<script>
+(function(){
+"use strict";
+const D = window.DATA;
+const zones = {}; D.zones.forEach(z => zones[z.c] = z);
+const RMULT = { t: 1, r1: 1.2, r2: 1, r3: 0.88 };
+const ROOMLBL = { t: '', r1: ' (studio/T1)', r2: ' (T2)', r3: ' (T3)' };
+const rEff = v => v.r * (S.mode === 'louer' ? (RMULT[S.rooms] || 1) : 1);
+const dynTxt = (z, s) => !z || z.dynE == null ? '' : (z.dynE > 0 ? '+' : '') + z.dynE.toFixed(1).replace('.', ',') + ' %/an' + (z.dynG ? (s ? ' \u00b7 GPE' : ' \u00b7 gare GPE \u00e0 venir') : '');
+const ZIDX = {}; D.zones.forEach((z, i) => ZIDX[z.c] = i);
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const FIELDS = ['b','r','inc','saf','sch','par','tra','cul','dyn','com'];
+const LAYERS = [
+  {id:'score', l:'Score global'}, {id:'tra', l:'Transports'}, {id:'sch', l:'\u00c9coles'},
+  {id:'saf', l:'S\u00e9curit\u00e9'}, {id:'par', l:'Parcs & nature'}, {id:'cul', l:'Culture'}, {id:'inc', l:'Revenu m\u00e9dian'},
+  {id:'dyn', l:'Dynamique prix'}
+];
+const PAL = {
+  light: { surfLow:'#E9EDF5', surf:['#DFFBEF','#00B37E'], prix:['#FFF4EC','#FF5C38'], neutre:'#EAEEF6',
+    score:['#FFFFFF','#00CC5C'], gold:'#FF1744', goldFill:'#FFE3E8',
+    layers:{score:'#00C463', inc:'#EA580C', saf:'#2563EB', sch:'#7C3AED', par:'#16A34A', tra:'#009FE0', cul:'#DB2777', dyn:'#EAB308'} },
+  dark: { surfLow:'#16283E', surf:['#16283E','#3DFFC2'], prix:['#1D2440','#FF7E5F'], neutre:'#1B2440',
+    score:['#101A33','#00FFA3'], gold:'#FF4D6D', goldFill:'#3A0F1A',
+    layers:{score:'#3DFFC2', inc:'#FFB86B', saf:'#7CB8FF', sch:'#C9A9FF', par:'#7CFA9B', tra:'#4DE1FF', cul:'#FF7ACC', dyn:'#FFE066'} }
+};
+const S = { mode:'achat', budget:350000, rent:1450, rooms:'t', frais:true, minSurf:40, maxCom:15,
+  gran:4, base:'score', crit:'score', pAlpha:0, golden:true, gAlpha:0.7, sel:null, selCode:null, cmp:[], bm:true,
+  showTex:true, tex:'dots',
+  lay:{score:{on:false},tra:{on:false},sch:{on:false},saf:{on:false},par:{on:false},cul:{on:false},inc:{on:false},dyn:{on:false}},
+  w:{saf:3, sch:3, par:3, tra:3, cul:2, inc:2, dyn:0} };
+const WLBL = {saf:'S\u00e9curit\u00e9', sch:'\u00c9coles', par:'Parcs', tra:'Transports', cul:'Culture', inc:'Revenu', dyn:'Dynamique prix'};
+const FRAIS = 0.075;
+const TILE = [0, 18, 12, 8, 5.5];
+const NDOT = [0, 60, 135, 260, 470];
+const HSW = 1.8;
+function rnd(seed){ let q = (seed >>> 0) || 1; return () => { q = (q * 1664525 + 1013904223) >>> 0; return q / 4294967296; }; }
+let theme = 'light';
+try { theme = localStorage.getItem('carte-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch(e){}
+const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const surfOf = v => S.mode === 'achat' ? (S.budget / (1 + (S.frais ? FRAIS : 0))) / v.b : S.rent / rEff(v);
+const qualOf = v => { const w = S.w; let s = 0, t = 0;
+  for (const k in w) { const x = k === 'inc' ? Math.min(100, v.inc / 45 * 100) : v[k]; s += w[k] * x; t += w[k]; }
+  return t ? s / t : 0; };
+const goldenRatio = v => Math.min(surfOf(v) / S.minSurf, S.maxCom / Math.max(1, v.com));
+const hex = c => [parseInt(c.slice(1,3),16), parseInt(c.slice(3,5),16), parseInt(c.slice(5,7),16)];
+const toHex = A => '#' + A.map(v => Math.round(clamp(v,0,255)).toString(16).padStart(2,'0')).join('');
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return toHex(A.map((v,i) => v + (B[i]-v) * t)); };
+// ---------- geometry ----------
+let feats = [], cent = [], units = [];
+function ringArea(r){ let a = 0; for (let i = 0; i < r.length; i++){ const [x1,y1] = r[i], [x2,y2] = r[(i+1)%r.length]; a += x1*y2 - x2*y1; } return a / 2; }
+function ringCentroid(r){ let a = 0, cx = 0, cy = 0;
+  for (let i = 0; i < r.length; i++){ const [x1,y1] = r[i], [x2,y2] = r[(i+1)%r.length]; const f = x1*y2 - x2*y1; a += f; cx += (x1+x2)*f; cy += (y1+y2)*f; }
+  a /= 2; if (Math.abs(a) < 1e-9) return r[0]; return [cx/(6*a), cy/(6*a)]; }
+function bboxOf(r){ let x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;
+  for (const [x,y] of r){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } return [x0,y0,x1,y1]; }
+function clipEdge(pts, inside, inter){ const res = [];
+  for (let i = 0; i < pts.length; i++){ const a = pts[i], b = pts[(i+1)%pts.length];
+    const ai = inside(a), bi = inside(b);
+    if (ai){ res.push(a); if (!bi) res.push(inter(a,b)); } else if (bi) res.push(inter(a,b)); }
+  return res; }
+function clipRect(pts, x0, y0, x1, y1){
+  let p = pts;
+  p = clipEdge(p, q => q[0] >= x0, (a,b) => { const t = (x0-a[0])/(b[0]-a[0]); return [x0, a[1]+t*(b[1]-a[1])]; }); if (p.length < 3) return [];
+  p = clipEdge(p, q => q[0] <= x1, (a,b) => { const t = (x1-a[0])/(b[0]-a[0]); return [x1, a[1]+t*(b[1]-a[1])]; }); if (p.length < 3) return [];
+  p = clipEdge(p, q => q[1] >= y0, (a,b) => { const t = (y0-a[1])/(b[1]-a[1]); return [a[0]+t*(b[0]-a[0]), y0]; }); if (p.length < 3) return [];
+  p = clipEdge(p, q => q[1] <= y1, (a,b) => { const t = (y1-a[1])/(b[1]-a[1]); return [a[0]+t*(b[0]-a[0]), y1]; }); if (p.length < 3) return [];
+  return p; }
+function gridCells(ring, k){
+  const [x0,y0,x1,y1] = bboxOf(ring), w = x1-x0, h = y1-y0;
+  const cols = clamp(Math.round(Math.sqrt(k * w / Math.max(1e-6,h))), 1, 6);
+  const rows = clamp(Math.ceil(k / cols), 1, 6);
+  const tot = Math.abs(ringArea(ring)); const cells = [];
+  for (let ri = 0; ri < rows; ri++) for (let ci = 0; ci < cols; ci++){
+    const poly = clipRect(ring, x0 + ci*w/cols, y0 + ri*h/rows, x0 + (ci+1)*w/cols, y0 + (ri+1)*h/rows);
+    if (poly.length < 3) continue;
+    const a = Math.abs(ringArea(poly));
+    if (a < tot * 0.02) continue;
+    const c = ringCentroid(poly);
+    cells.push({ poly, a, cx: c[0], cy: c[1] });
+  }
+  return cells.length ? cells : [{ poly: ring, a: tot, cx: ringCentroid(ring)[0], cy: ringCentroid(ring)[1] }];
+}
+function interpVals(cx, cy, own){
+  const ds = cent.map(o => ({ o, d2: (o.cx-cx)**2 + (o.cy-cy)**2 }));
+  ds.sort((a,b) => a.d2 - b.d2);
+  let tw = 0; const acc = {}; FIELDS.forEach(f => acc[f] = 0);
+  ds.slice(0, 8).forEach(({o, d2}) => { const w = 1/(d2 + 20); tw += w; FIELDS.forEach(f => acc[f] += w * o.z[f]); });
+  const out = {}; FIELDS.forEach(f => out[f] = 0.5 * own[f] + 0.5 * acc[f] / tw);
+  out.v = own.v; out.n = own.n; out.d = own.d; out.lig = own.lig; out.c = own.c;
+  return out;
+}
+function sectLabel(cx, cy, zc){
+  const dx = cx - zc[0], dy = zc[1] - cy;
+  if (Math.hypot(dx, dy) < 1) return 'centre';
+  const ang = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+  const dirs = ['E','NE','N','NO','O','SO','S','SE'];
+  return dirs[Math.round(ang / 45) % 8];
+}
+function makeUnits(){
+  units = [];
+  if (S.gran === 1){
+    feats.forEach(f => units.push({ id: f.code, code: f.code, rings: f.rings, vals: zones[f.code], interp: false, sect: null }));
+    return;
+  }
+  feats.forEach(f => {
+    const own = zones[f.code];
+    const areas = f.rings.map(r => Math.abs(ringArea(r)));
+    const tot = areas.reduce((a,b) => a+b, 0) || 1;
+    const zc = ringCentroid(f.rings[areas.indexOf(Math.max(...areas))]);
+    const cells = [];
+    f.rings.forEach((ring, ri) => {
+      const k = Math.max(1, Math.round(S.gran * areas[ri] / tot));
+      gridCells(ring, k).forEach(c => cells.push(c));
+    });
+    const cvals = cells.map(c => interpVals(c.cx, c.cy, own));
+    const wsum = cells.reduce((s,c) => s + c.a, 0);
+    ['b','r'].forEach(fd => {
+      const m = cells.reduce((s,c,i) => s + c.a * cvals[i][fd], 0) / wsum;
+      const fac = own[fd] / (m || 1);
+      cvals.forEach(v => v[fd] *= fac);
+    });
+    ['inc','saf','sch','par','tra','cul','dyn','com'].forEach(fd => {
+      const m = cells.reduce((s,c,i) => s + c.a * cvals[i][fd], 0) / wsum;
+      const dlt = own[fd] - m;
+      cvals.forEach(v => { v[fd] += dlt; if (fd === 'com') v[fd] = clamp(v[fd], 2, 90); else if (fd === 'inc') v[fd] = Math.max(10, v[fd]); else v[fd] = clamp(v[fd], 0, 100); });
+    });
+    cells.forEach((c, i) => units.push({ id: f.code + '-' + i, code: f.code, rings: [c.poly],
+      vals: cvals[i], interp: true, sect: cells.length > 1 ? sectLabel(c.cx, c.cy, zc) : null }));
+  });
+}
+// ---------- svg + zoom ----------
+let VW = 1000, VH = 800;
+let view = { x:0, y:0, w:1000, h:800 };
+let dragMoved = false;
+function applyView(){ const svg = $('#map'); svg.setAttribute('viewBox', view.x + ' ' + view.y + ' ' + view.w + ' ' + view.h); svg.style.setProperty('--tk', Math.max(0.28, Math.pow(view.w / VW, 0.55)).toFixed(3)); }
+function resetView(){ view = { x:0, y:0, w:VW, h:VH }; applyView(); }
+function svgPt(ev){ const svg = $('#map'); const pt = svg.createSVGPoint();
+  pt.x = ev.clientX; pt.y = ev.clientY;
+  const m = svg.getScreenCTM(); if (!m) return { x:0, y:0 };
+  return pt.matrixTransform(m.inverse()); }
+function zoomAt(f, px, py){
+  const nw = clamp(view.w * f, VW / 24, VW * 1.4), nh = nw * VH / VW;
+  view.x = px - (px - view.x) * (nw / view.w);
+  view.y = py - (py - view.y) * (nh / view.h);
+  view.w = nw; view.h = nh; applyView(); }
+function initZoom(){
+  const wrap = $('#mapwrap'), svg = $('#map');
+  wrap.addEventListener('wheel', ev => { ev.preventDefault();
+    const p = svgPt(ev); zoomAt(ev.deltaY < 0 ? 0.8 : 1.25, p.x, p.y); }, { passive: false });
+  $('#zin').addEventListener('click', () => zoomAt(0.7, view.x + view.w/2, view.y + view.h/2));
+  $('#zout').addEventListener('click', () => zoomAt(1.4, view.x + view.w/2, view.y + view.h/2));
+  $('#zreset').addEventListener('click', resetView);
+  let sx = 0, sy = 0, v0 = null;
+  svg.addEventListener('pointerdown', ev => { sx = ev.clientX; sy = ev.clientY;
+    v0 = { x: view.x, y: view.y, w: view.w, h: view.h }; dragMoved = false; svg.classList.add('dragging');
+    const move = e => {
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 4) dragMoved = true;
+      if (!dragMoved) return;
+      const rect = svg.getBoundingClientRect();
+      const k = Math.max(v0.w / rect.width, v0.h / rect.height);
+      view.x = v0.x - (e.clientX - sx) * k;
+      view.y = v0.y - (e.clientY - sy) * k;
+      applyView(); hideTip(); };
+    const up = () => { svg.classList.remove('dragging'); setTimeout(() => { dragMoved = false; }, 0);
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); });
+}
+function renderUnits(){
+  const svg = $('#map');
+  svg.innerHTML = '<defs id="patdefs"></defs>';
+  applyView();
+  units.forEach(u => {
+    let d = '';
+    u.rings.forEach(r => { d += 'M' + r.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z'; });
+    const el = document.createElementNS(NS, 'path');
+    el.setAttribute('d', d); el.classList.add('zone');
+    el.addEventListener('mouseenter', ev => { if (!dragMoved) tip(ev, u); });
+    el.addEventListener('mousemove', ev => { if (!dragMoved) tip(ev, u); });
+    el.addEventListener('mouseleave', hideTip);
+    el.addEventListener('click', ev => { ev.stopPropagation(); if (dragMoved) return;
+      if (S.sel === u.id) clearSel(); else { S.sel = u.id; S.selCode = u.code; paintAll(); detail(u); } });
+    svg.appendChild(el); u.el = el; u.ov = {};
+  });
+  const bg = document.createElementNS(NS, 'g');
+  bg.id = 'bmg'; bg.setAttribute('pointer-events', 'none');
+  svg.appendChild(bg);
+  const gg = document.createElementNS(NS, 'g');
+  gg.id = 'goldg'; gg.setAttribute('pointer-events', 'none');
+  svg.appendChild(gg);
+  const g = document.createElementNS(NS, 'g');
+  g.id = 'ovg'; g.setAttribute('pointer-events', 'none');
+  svg.appendChild(g);
+  const lg = document.createElementNS(NS, 'g');
+  lg.id = 'lblg'; lg.setAttribute('pointer-events', 'none');
+  cent.forEach(o => { const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', o.cx.toFixed(1)); t.setAttribute('y', o.cy.toFixed(1));
+    t.setAttribute('class', 'lbl');
+    t.textContent = (o.z.n || '').replace('Paris ', '');
+    lg.appendChild(t); });
+  svg.appendChild(lg);
+}
+document.querySelectorAll('#rooms button').forEach(b => b.addEventListener('click', () => {
+  S.rooms = b.dataset.r;
+  document.querySelectorAll('#rooms button').forEach(x => x.classList.toggle('on', x === b));
+  paintAll();
+}));
+function clearSel(){ S.sel = null; S.selCode = null;
+  const d = $('#detail'); d.classList.add('empty');
+  d.innerHTML = 'Survolez la carte, cliquez sur un secteur pour le d\u00e9tail. Re-cliquez (ou \u2715) pour d\u00e9s\u00e9lectionner. Molette pour zoomer, glisser pour d\u00e9placer.';
+  paintAll(); }
+// ---------- ranks (relative view) ----------
+let ranks = {};
+function computeRanks(){
+  ranks = {};
+  LAYERS.forEach(L => {
+    const arr = units.map(u => ({ id: u.id, v: L.id === 'score' ? qualOf(u.vals) : u.vals[L.id] }));
+    arr.sort((a,b) => a.v - b.v);
+    const m = new Map(), n = Math.max(1, arr.length - 1);
+    arr.forEach((o, i) => m.set(o.id, i / n));
+    ranks[L.id] = m;
+  });
+}
+const bucketOf = t => t < 0.3 ? 0 : t < 0.5 ? 1 : t < 0.7 ? 2 : t < 0.85 ? 3 : 4;
+// ---------- painting ----------
+let priceDom = {min:0, max:1};
+const CMPCOL = ['#00B8D9', '#FF8A00', '#E4407B'];
+function pastelOf(code){ const hd = ((ZIDX[code] || 0) * 137.508) % 360;
+  const sat = theme === 'dark' ? 0.30 : 0.38, lig = theme === 'dark' ? 0.24 : 0.94;
+  const am = sat * Math.min(lig, 1 - lig);
+  const fc = n => { const k = (n + hd / 30) % 12; return lig - am * Math.max(-1, Math.min(k - 3, Math.min(9 - k, 1))); };
+  const cc = v => ('0' + Math.round(v * 255).toString(16)).slice(-2);
+  return '#' + cc(fc(0)) + cc(fc(8)) + cc(fc(4));
+}
+function baseColor(u){
+  const P = PAL[theme];
+  if (S.base === 'neutre') return mix(P.neutre, pastelOf(u.code), Math.max(S.pAlpha, 0.15) / 0.6);
+  if (S.base === 'score'){
+    const key = S.crit || 'score';
+    const t = (ranks[key] ? ranks[key].get(u.id) : 0) || 0;
+    const hi = key === 'score' ? P.score[1] : P.layers[key];
+    const c = mix(P.score[0], hi, 0.04 + 0.96 * Math.pow(t, 1.6));
+    return mix(c, pastelOf(u.code), S.pAlpha);
+  }
+  if (S.base === 'prix'){
+    const v = S.mode === 'achat' ? u.vals.b : rEff(u.vals);
+    let t = (v - priceDom.min) / ((priceDom.max - priceDom.min) || 1);
+    return mix(P.prix[0], P.prix[1], Math.sqrt(clamp(t, 0, 1)));
+  }
+  const s = surfOf(u.vals);
+  if (s < S.minSurf) return P.surfLow;
+  const top = Math.max(90, S.minSurf + 15);
+  return mix(P.surf[0], P.surf[1], Math.min(1, (s - S.minSurf) / (top - S.minSurf)));
+}
+function syncGold(){
+  const g = $('#goldg'); if (!g) return;
+  let h = '';
+  if (S.golden){
+    const gold = PAL[theme].gold;
+    const dOf = u => u.el.getAttribute('d');
+    const golds = units.filter(u => goldenRatio(u.vals) >= 1);
+    let paths = golds.map(dOf);
+    if (S.gran > 1){
+      const tally = {};
+      units.forEach(u => { const t = tally[u.code] || (tally[u.code] = { all:0, hit:0 }); t.all++; if (goldenRatio(u.vals) >= 1) t.hit++; });
+      const good = new Set(Object.keys(tally).filter(c => tally[c].hit / tally[c].all >= .5));
+      paths = feats.filter(f => good.has(f.code)).map(f => f.rings.map(r => 'M' + r.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z').join(''));
+    }
+    if (paths.length){
+      h += '<g fill="none" stroke="' + gold + '" stroke-width="8" opacity="' + (S.gAlpha * 0.42).toFixed(2) + '" stroke-linejoin="round" style="filter:blur(3px)">' + paths.map(d => '<path d="' + d + '"/>').join('') + '</g>';
+      h += '<g fill="none" stroke="' + gold + '" stroke-width="2.2" stroke-linejoin="round">' + paths.map(d => '<path d="' + d + '"/>').join('') + '</g>';
+    }
+  }
+  g.innerHTML = h;
+}
+function paintAll(){
+  computeRanks();
+  if (S.base === 'prix'){ const vs = units.map(u => S.mode === 'achat' ? u.vals.b : rEff(u.vals));
+    priceDom = { min: Math.min(...vs), max: Math.max(...vs) }; }
+  units.forEach(u => { if (!u.el) return;
+    u.el.setAttribute('fill', baseColor(u));
+    u.el.classList.toggle('sel', S.selCode === u.code); });
+  syncGold();
+  syncSel();
+  syncCmp();
+  syncPin();
+  renderBase();
+  legend(); list(); renderCompare();
+}
+function legend(){
+  const l = $('#legend'); l.hidden = false;
+  const P = PAL[theme]; let h = '';
+  if (S.base === 'score'){
+    const hi = S.crit === 'score' ? P.score[1] : P.layers[S.crit];
+    const lbl = S.crit === 'score' ? '\u2212 agr\u00e9able \u2192 + agr\u00e9able' : (LAYERS.find(L => L.id === S.crit) || {l:''}).l + ' : \u2212 \u2192 +';
+    h += '<span><span class="grad" style="background:linear-gradient(90deg,' + P.score[0] + ',' + hi + ')"></span> ' + lbl + ' <b>(relatif)</b></span>';
+  }
+  if (S.base === 'surface') h += '<span><span class="sw" style="background:' + P.surfLow + '"></span> &lt; ' + S.minSurf + ' m\u00b2</span><span><span class="grad" style="background:linear-gradient(90deg,' + P.surf[0] + ',' + P.surf[1] + ')"></span> ' + S.minSurf + ' \u2192 90+ m\u00b2</span>';
+  if (S.base === 'prix') h += '<span><b>' + fmt(priceDom.min) + '</b> <span class="grad" style="background:linear-gradient(90deg,' + P.prix[0] + ',' + P.prix[1] + ')"></span> <b>' + fmt(priceDom.max) + '</b> ' + (S.mode === 'achat' ? '\u20ac/m\u00b2' : '\u20ac/m\u00b2/mois') + '</span>';
+  if (S.base === 'neutre') h += '<span class="mut">une couleur pastel par commune</span>';
+  if (S.golden) h += '<span><span class="sw" style="background:' + P.gold + '"></span> golden zone (contour)</span>';
+  if (S.bm) h += bmData ? '<span class="mut">fond OSM \u00b7 ' + bmStat + '</span>' : (bmState === 'fail' ? '<span class="mut">routes OSM indisponibles \u00b7 nouvel essai auto\u2026</span><button id="bmRetry" type="button">r\u00e9essayer</button>' : '<span class="mut">fond de carte \u00b7 chargement\u2026</span>');
+  if (S.gran > 1) h += '<span class="mut">secteurs interpol\u00e9s</span>';
+  l.innerHTML = h;
+  const rb = $('#bmRetry');
+  if (rb) rb.onclick = () => { bmTry = 0; bmState = 'load'; legend(); loadBasemap(); };
+}
+function list(){
+  const key = S.crit || 'score';
+  const val = z => key === 'score' ? qualOf(z) : z[key];
+  const g = D.zones.filter(z => goldenRatio(z) >= 1).sort((a,b) => val(b) - val(a));
+  $('#gcount').textContent = g.length;
+  $('#glist').innerHTML = g.slice(0, 12).map(z =>
+    '<li data-c="' + z.c + '"' + (S.selCode === z.c ? ' class="sel"' : '') + '><b>' + z.n + (z.v ? '' : ' <span class="est">~</span>') + '</b><span>' + Math.round(surfOf(z)) + ' m\u00b2 \u00b7 ' + (S.mode === 'achat' ? fmt(z.b) + ' \u20ac/m\u00b2' : rEff(z).toFixed(1).replace('.', ',') + ' \u20ac/m\u00b2') + ' \u00b7 ' + z.com + ' min \u00b7 ' + (key === 'score' ? 'score' : (LAYERS.find(L => L.id === key) || { l: key }).l.toLowerCase()) + ' ' + Math.round(val(z)) + (key === 'dyn' ? ' (' + dynTxt(z, 1) + ')' : '') + '</span><div class="btrack"><div class="bfill" style="width:' + Math.min(100, Math.round(val(z))) + '%;background:' + (key === 'score' ? PAL[theme].layers.score : PAL[theme].layers[key]) + '"></div></div>' + cmpBtn(z.c) + '</li>').join('');
+  $('#glist').querySelectorAll('li').forEach(li => li.addEventListener('click', () => {
+    if (S.selCode === li.dataset.c){ clearSel(); return; }
+    const u = units.find(x => x.code === li.dataset.c);
+    S.sel = u ? u.id : null; S.selCode = li.dataset.c; paintAll();
+    detail({ code: li.dataset.c, vals: zones[li.dataset.c], interp: false, sect: null });
+  }));
+  $('#glist').querySelectorAll('.cmpbtn').forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); toggleCmp(b.dataset.cmp); }));
+}
+function bar(lbl, v, col){ return '<div class="brow"><span>' + lbl + '</span><div class="btrack"><div class="bfill" style="width:' + v + '%;background:' + col + '"></div></div><em>' + Math.round(v) + '</em></div>'; }
+function detail(u){
+  const v = u.vals, z = zones[u.code], s = surfOf(v);
+  const d = $('#detail'); d.classList.remove('empty');
+  const P = PAL[theme].layers;
+  const budgetTxt = S.mode === 'achat'
+    ? 'avec ' + fmt(S.budget) + ' \u20ac' + (S.frais ? ' (frais de notaire d\u00e9duits)' : '')
+    : 'avec ' + fmt(S.rent) + ' \u20ac/mois';
+  const minCost = S.mode === 'achat'
+    ? fmt(S.minSurf * v.b * (1 + (S.frais ? FRAIS : 0))) + ' \u20ac'
+    : fmt(S.minSurf * rEff(v)) + ' \u20ac/mois';
+  d.innerHTML = '<button id="dclose" title="D\u00e9s\u00e9lectionner">\u2715</button>'
+    + '<div class="dhead"><h3>' + z.n + (u.sect ? ' \u00b7 secteur ' + u.sect : '') + '</h3><span class="badge">' + z.d + '</span>' + (z.v ? '<span class="ok">prix v\u00e9rifi\u00e9</span>' : '<span class="est">estimation</span>') + (z.enc ? ' <span class="ok" title="Encadrement des loyers en vigueur : plafond l\u00e9gal par quartier, taille et \u00e9poque du logement">\ud83d\udd12 loyers encadr\u00e9s</span>' : '') + '</div>'
+    + (u.interp ? '<div class="mut">Valeurs du secteur interpol\u00e9es avec les communes voisines.</div>' : '')
+    + '<div class="big">' + Math.round(s) + ' m\u00b2</div>'
+    + '<div class="mut">possibles ' + budgetTxt + '</div>'
+    + '<div class="kv"><span>Achat</span><b>' + fmt(v.b) + ' \u20ac/m\u00b2</b></div>'
+    + '<div class="kv"><span>Location' + (S.mode === 'louer' ? ROOMLBL[S.rooms] || '' : '') + '</span><b>' + rEff(v).toFixed(1).replace('.', ',') + ' \u20ac/m\u00b2/mois</b></div>'
+    + '<div class="kv"><span>' + S.minSurf + ' m\u00b2 ici</span><b>' + minCost + '</b></div>'
+    + '<div class="kv"><span>Revenu m\u00e9dian</span><b>' + (Math.round(v.inc*10)/10).toString().replace('.', ',') + ' k\u20ac/an/UC</b></div>'
+    + '<div class="kv"><span>' + ctrLabel() + '</span><b>~' + Math.round(v.com) + ' min</b></div>'
+    + '<div class="kv"><span>Lignes</span><b>' + z.lig + '</b></div>'
+    + bar('S\u00e9curit\u00e9', v.saf, P.saf) + bar('\u00c9coles', v.sch, P.sch) + bar('Parcs', v.par, P.par) + bar('Transports', v.tra, P.tra) + bar('Culture', v.cul, P.cul) + bar('Dynamique prix' + (dynTxt(z) ? ' \u00b7 ' + dynTxt(z) : ''), v.dyn, P.dyn)
+    + '<div class="kv"><span>Score global</span><b>' + Math.round(qualOf(v)) + '/100</b></div>'
+    + '<button class="cmpbtn" style="position:static;margin-top:9px;width:100%" data-cmp="' + u.code + '">' + (S.cmp.indexOf(u.code) >= 0 ? '\u2713 dans le comparateur' : '+ comparer cette commune') + '</button>';
+  $('#dclose').addEventListener('click', clearSel);
+  d.querySelectorAll('.cmpbtn').forEach(b => b.addEventListener('click', () => toggleCmp(b.dataset.cmp)));
+}
+let projP = null;
+const BM = {
+  marks: [
+    [2.2945,48.8584,'tower','Tour Eiffel'], [2.3499,48.853,'cathedral','Notre-Dame'], [2.3376,48.8606,'museum','Louvre'], [2.3431,48.8867,'cathedral','Sacré-Cœur'],
+    [2.295,48.8738,'arch','Arc de Triomphe'], [2.3464,48.8462,'monument','Panthéon'], [2.3316,48.8719,'opera','Opéra Garnier'], [2.4356,48.8427,'castle','Château de Vincennes'],
+    [2.2954,48.7757,'castle','Château de Sceaux'], [2.3539,48.9356,'cathedral','Basilique Saint-Denis'], [2.236,48.8927,'tower','La Défense'], [2.3602,48.9245,'stadium','Stade de France'],
+    [2.3553,48.8809,'station','Gare du Nord'], [2.3592,48.8766,'station','Gare de l’Est'], [2.3743,48.8443,'station','Gare de Lyon'], [2.32,48.8409,'station','Gare Montparnasse'],
+    [2.3253,48.8764,'station','Gare Saint-Lazare'], [2.366,48.842,'station','Gare d’Austerlitz']
+  ]
+};
+function bmProj(){
+  const isMock = new URLSearchParams(location.search).get('mock') === '1';
+  if (projP && !isMock) return projP;
+  const K = Math.cos(48.85 * Math.PI / 180);
+  const sc = VW / ((2.62 - 2.13) * K);
+  return { K: K, mnx: 2.13 * K, mny: -48.97, sc: sc };
+}
+let bmData = null, bmStat = '', bmState = 'load', bmTry = 0;
+const MOCK_OVP = { elements: [
+  { type: 'way', tags: { highway: 'motorway', ref: 'A86' }, geometry: [{lat:48.9,lon:2.2},{lat:48.93,lon:2.3},{lat:48.92,lon:2.42},{lat:48.86,lon:2.5}] },
+  { type: 'way', tags: { railway: 'rail', usage: 'main' }, geometry: [{lat:48.8809,lon:2.3553},{lat:48.93,lon:2.36},{lat:48.97,lon:2.34}] },
+  { type: 'way', tags: { waterway: 'river', name: 'La Seine' }, geometry: [{lat:48.82,lon:2.39},{lat:48.852,lon:2.35},{lat:48.858,lon:2.292},{lat:48.826,lon:2.263},{lat:48.843,lon:2.219},{lat:48.884,lon:2.238}] },
+  { type: 'way', tags: { waterway: 'canal', name: 'Canal Saint-Martin' }, geometry: [{lat:48.849,lon:2.368},{lat:48.868,lon:2.366},{lat:48.888,lon:2.372}] },
+  { type: 'way', tags: { leisure: 'park', name: 'Bois de Vincennes' }, geometry: [{lat:48.835,lon:2.408},{lat:48.843,lon:2.443},{lat:48.838,lon:2.469},{lat:48.828,lon:2.474},{lat:48.82,lon:2.44},{lat:48.822,lon:2.41},{lat:48.835,lon:2.408}] },
+  { type: 'relation', tags: { landuse: 'forest', name: 'Bois de Boulogne' }, members: [
+    { type: 'way', role: 'outer', geometry: [{lat:48.878,lon:2.224},{lat:48.878,lon:2.253},{lat:48.865,lon:2.268},{lat:48.85,lon:2.262}] },
+    { type: 'way', role: 'outer', geometry: [{lat:48.85,lon:2.262},{lat:48.846,lon:2.24},{lat:48.856,lon:2.225},{lat:48.878,lon:2.224}] }
+  ] }
+] };
+function bmNear(a, b){ return Math.abs(a.lat - b.lat) < 1e-6 && Math.abs(a.lon - b.lon) < 1e-6; }
+function bmRings(members){
+  const segs = (members || []).filter(m => m.type === 'way' && m.role !== 'inner' && m.geometry && m.geometry.length > 1).map(m => m.geometry.slice());
+  const out = [];
+  while (segs.length){
+    let ring = segs.shift();
+    let guard = 300;
+    while (!bmNear(ring[0], ring[ring.length - 1]) && guard--){
+      let idx = -1, rev = false;
+      for (let i = 0; i < segs.length; i++){
+        if (bmNear(ring[ring.length - 1], segs[i][0])){ idx = i; break; }
+        if (bmNear(ring[ring.length - 1], segs[i][segs[i].length - 1])){ idx = i; rev = true; break; }
+      }
+      if (idx < 0) break;
+      const nxt = segs.splice(idx, 1)[0];
+      if (rev) nxt.reverse();
+      ring = ring.concat(nxt.slice(1));
+    }
+    if (ring.length > 3 && bmNear(ring[0], ring[ring.length - 1])) out.push(ring);
+  }
+  return out;
+}
+async function ovpFetch(q){
+  const eps = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+  for (let i = 0; i < eps.length; i++){
+    try {
+      const ac = new AbortController();
+      const tm = setTimeout(() => ac.abort(), 35000);
+      const r = await fetch(eps[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: ac.signal });
+      clearTimeout(tm);
+      if (r.ok){ const js = await r.json(); if (js.elements && js.elements.length) return js.elements; }
+    } catch (e) {}
+  }
+  return null;
+}
+async function loadBasemap(){
+  const isMock = new URLSearchParams(location.search).get('mock') === '1';
+  if (!isMock && !bmData){
+    try { const c = localStorage.getItem('bmCacheV2');
+      if (c){ bmData = JSON.parse(c); bmState = 'ok'; bmStat = (bmData.autos || []).length + ' routes \u00b7 m\u00e9moris\u00e9'; renderBase(); legend(); return; } } catch (e) {}
+  }
+  const P = bmProj();
+  const px = gm => gm.map(p => [((p.lon * P.K) - P.mnx) * P.sc, ((-p.lat) - P.mny) * P.sc]);
+  const BB = '(48.68,2.10,49.00,2.64)';
+  const d = { autos: [], rails: [], water: [], canals: [] };
+  const refBest = {};
+  const lines = isMock ? MOCK_OVP.elements : await ovpFetch('[out:json][timeout:30];(way["highway"~"^(motorway|trunk)$"]' + BB + ';way["railway"="rail"]["usage"="main"]' + BB + ';way["waterway"~"^(river|canal)$"]["name"~"Seine|Marne|Canal Saint-Martin|Canal Saint-Denis|Ourcq"]' + BB + ';);out geom;');
+  if (lines){
+    lines.forEach(e => {
+      if (e.type !== 'way' || !e.geometry || e.geometry.length < 2) return;
+      const t = e.tags || {};
+      if (t.highway){
+        d.autos.push(px(e.geometry));
+        let rf = (t.ref || '').split(';')[0];
+        if (!rf && /riph/i.test(t.name || '')) rf = 'BP';
+        if (/^(BP|[AN]\d{1,3}[ab]?)$/.test(rf)){
+          const mid = e.geometry[Math.floor(e.geometry.length / 2)];
+          if (!refBest[rf] || e.geometry.length > refBest[rf].n) refBest[rf] = { n: e.geometry.length, p: [((mid.lon * P.K) - P.mnx) * P.sc, ((-mid.lat) - P.mny) * P.sc] };
+        }
+      }
+      else if (t.railway) d.rails.push(px(e.geometry));
+      else if (t.waterway === 'river') d.water.push(px(e.geometry));
+      else if (t.waterway === 'canal') d.canals.push(px(e.geometry));
+    });
+    d.refs = Object.keys(refBest).map(k => ({ t: k, p: refBest[k].p }));
+    bmData = d;
+    bmState = 'ok';
+    bmStat = d.autos.length + ' routes';
+    try { if (!isMock) localStorage.setItem('bmCacheV2', JSON.stringify(d)); } catch (e) {}
+    renderBase(); legend();
+  }
+  if (!bmData){
+    bmState = 'fail';
+    renderBase(); legend();
+    if (!isMock) setTimeout(loadBasemap, Math.min(45000, 8000 * Math.max(1, ++bmTry)));
+  }
+}
+function markGlyph(k){
+  const a = 'fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"';
+  const M = {
+    tower:'<path '+a+' d="M-3.6 5.6h7.2M-2.5 5.6 0-6l2.5 11.6M-4.4-1.5h8.8M-2.8-3.8h5.6"/>',
+    cathedral:'<path '+a+' d="M-5.5 5.5V-1l2.2-3 3.3 3 3.3-3L5.5-1v6.5M-3.3 5.5v-4h2v4M1.3 5.5v-4h2v4M-1 5.5v-7l1-3 1 3v7"/>',
+    museum:'<path '+a+' d="M-6-2 0-5.5 6-2M-5.2-2h10.4M-4.5-1.5v5.5M-1.5-1.5v5.5M1.5-1.5v5.5M4.5-1.5v5.5M-6 5h12"/>',
+    arch:'<path '+a+' d="M-5.2 5.5V-5h10.4V5.5M-2.4 5.5V.8a2.4 2.4 0 0 1 4.8 0v4.7M-5.2-2h10.4"/>',
+    monument:'<path '+a+' d="M-5.5 5.5h11M-4.2 2.8h8.4M-3 2.8 0-6l3 8.8"/>',
+    opera:'<path '+a+' d="M-5.5 5.5V-1l2-2 1.8 1.4L0-4.7l1.7 3.1L3.5-3l2 2v6.5M-5.5 2h11"/>',
+    castle:'<path '+a+' d="M-5.5 5.5v-9l2 1.5 2-1.5 2 1.5 2-1.5 2 1.5v9M-1.8 5.5V1.6a1.8 1.8 0 0 1 3.6 0v3.9"/>',
+    stadium:'<path '+a+' d="M-5.5-2.5 0-5l5.5 2.5v5L0 5-5.5 2.5Z M-2.8-1.2h5.6v2.4h-5.6z"/>',
+    station:'<path '+a+' d="M-4.8 4.5V-5h9.6v9.5M-2.7-2.5h5.4M-2.7.2h5.4M-3.2 5.5h1M2.2 5.5h1"/>'
+  }; return M[k] || M.monument;
+}
+const HOODS = [[2.361,48.8575,'Marais'],[2.341,48.8865,'Montmartre'],[2.3766,48.8722,'Belleville'],[2.3835,48.8795,'Buttes-Chaumont'],[2.3695,48.8531,'Bastille'],[2.334,48.8539,'Saint-Germain-des-Pr\u00e9s'],[2.3455,48.848,'Quartier latin'],[2.3265,48.8421,'Montparnasse'],[2.3375,48.8821,'Pigalle'],[2.3641,48.8674,'R\u00e9publique'],[2.3719,48.8655,'Oberkampf'],[2.3958,48.8483,'Nation'],[2.3822,48.8352,'Bercy'],[2.3502,48.8262,'Butte-aux-Cailles'],[2.2872,48.8583,'Trocad\u00e9ro'],[2.2585,48.8479,'Auteuil'],[2.3142,48.8878,'Batignolles'],[2.3088,48.8797,'Monceau'],[2.3431,48.8712,'Grands Boulevards'],[2.3461,48.8622,'Les Halles'],[2.39,48.8938,'La Villette'],[2.3871,48.8663,'M\u00e9nilmontant'],[2.3937,48.8611,'P\u00e8re-Lachaise'],[2.3131,48.8567,'Invalides'],[2.3072,48.8698,'Champs-\u00c9lys\u00e9es'],[2.327,48.8283,'Al\u00e9sia'],[2.2967,48.8372,'Vaugirard'],[2.3529,48.8871,'Goutte d\'Or']];
+function renderBase(){
+  const g = $('#bmg'); if (!g) return;
+  if (!S.bm){ g.innerHTML = ''; return; }
+  const dk = theme === 'dark';
+  const P = bmProj();
+  const pj = q => [((q[0] * P.K) - P.mnx) * P.sc, ((-q[1]) - P.mny) * P.sc];
+  const dOf = a => 'M' + a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L');
+  const cWat = dk ? '#2E6B8A' : '#A9D9F2', cAuto = dk ? '#6B7891' : '#8792A3', cAutoH = dk ? '#3E4A63' : '#C3CAD6', cRail = dk ? '#8A6A58' : '#B58E77', cRailH = dk ? '#4A3A32' : '#E2D1C6';
+  let h = '';
+  if (bmData){
+    h += '<g fill="none" stroke="' + cWat + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="0.95">' + bmData.water.map(a => '<path d="' + dOf(a) + '"/>').join('') + '</g>';
+    h += '<g fill="none" stroke="' + cWat + '" stroke-width="2.4" stroke-linecap="round" opacity="0.9">' + bmData.canals.map(a => '<path d="' + dOf(a) + '"/>').join('') + '</g>';
+    const aP = bmData.autos.map(a => '<path d="' + dOf(a) + '"/>').join('');
+    const rP = bmData.rails.map(a => '<path d="' + dOf(a) + '"/>').join('');
+    h += '<g fill="none" stroke="' + cAutoH + '" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="0.4">' + aP + '</g>';
+    h += '<g fill="none" stroke="' + cAuto + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.95">' + aP + '</g>';
+    h += '<g fill="none" stroke="' + cRailH + '" stroke-width="5" stroke-linecap="round" opacity="0.45">' + rP + '</g>';
+    h += '<g fill="none" stroke="' + cRail + '" stroke-width="1.7" stroke-dasharray="6 4" stroke-linecap="round" opacity="0.95">' + rP + '</g>';
+    if (bmData.refs && bmData.refs.length) h += '<g>' + bmData.refs.map(r => '<text x="' + r.p[0].toFixed(1) + '" y="' + r.p[1].toFixed(1) + '" class="bmref" style="font-weight:700;text-anchor:middle;paint-order:stroke;stroke:' + (dk ? '#101A33' : '#FFFFFF') + ';stroke-width:2.5px;fill:' + cAuto + '">' + r.t + '</text>').join('') + '</g>';
+  }
+  h += '<g>' + BM.marks.map(m => {
+    const p = pj([m[0], m[1]]);
+    const ic = m[2] === 'station' ? (dk ? '#FFB86B' : '#9A5D36') : (dk ? '#B9C7FF' : '#304B78');
+    return '<g class="lm" transform="translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')"><title>' + m[3] + '</title><g class="lms"><circle r="10.5" fill="' + (dk ? '#17233A' : '#FFFFFF') + '" stroke="' + (dk ? '#526681' : '#B4C0CF') + '" stroke-width="1" opacity="0.98"/><g class="lmi" style="color:' + ic + '">' + markGlyph(m[2]) + '</g><text class="lmt" y="18"' + (dk ? ' style="fill:#D6DFEC;stroke:#101A33"' : '') + '>' + m[3] + '</text></g></g>';
+  }).join('') + '</g>';
+  h += '<g>' + HOODS.map(q => { const p = pj([q[0], q[1]]); return '<text class="hood" x="' + p[0].toFixed(1) + '" y="' + p[1].toFixed(1) + '"' + (dk ? ' style="fill:#9FB4D8;stroke:#101A33"' : '') + '>' + q[2] + '</text>'; }).join('') + '</g>';
+  g.innerHTML = h;
+}
+let pinPt = null, pinCtr0 = null, pinFit = null;
+const zctr = {};
+function pinCalib(){
+  if (pinFit || !feats || !feats.length) return;
+  feats.forEach(f => {
+    const areas = f.rings.map(r => Math.abs(ringArea(r)));
+    const c0 = ringCentroid(f.rings[areas.indexOf(Math.max(...areas))]);
+    zctr[f.code] = c0.x !== undefined ? { x: c0.x, y: c0.y } : { x: c0[0], y: c0[1] };
+  });
+  pinCtr0 = zctr['75101'];
+  if (!pinCtr0){ let x = 0, y = 0, n = 0; Object.keys(zctr).forEach(k => { x += zctr[k].x; y += zctr[k].y; n++; }); pinCtr0 = { x: x / n, y: y / n }; }
+  const ds = [], ts = [];
+  Object.keys(zones).forEach(c => { if (!zctr[c]) return;
+    ds.push(Math.hypot(zctr[c].x - pinCtr0.x, zctr[c].y - pinCtr0.y));
+    ts.push(zones[c].com0 !== undefined ? zones[c].com0 : zones[c].com); });
+  const n = ds.length; if (!n) return;
+  const md = ds.reduce((a, b) => a + b, 0) / n, mt = ts.reduce((a, b) => a + b, 0) / n;
+  let cov = 0, va = 0;
+  for (let i = 0; i < n; i++){ cov += (ds[i] - md) * (ts[i] - mt); va += (ds[i] - md) * (ds[i] - md); }
+  let b = va > 0 ? cov / va : 0;
+  if (!(b > 0)) b = mt / Math.max(1, md);
+  pinFit = { a: Math.max(0, mt - b * md), b: b };
+}
+function unitCtr(u){
+  if (u._ctr) return u._ctr;
+  const r = u.rings[0]; let x = 0, y = 0;
+  r.forEach(p => { x += p[0]; y += p[1]; });
+  u._ctr = { x: x / r.length, y: y / r.length };
+  return u._ctr;
+}
+function ctrLabel(){ return pinPt ? 'votre point \ud83d\udccd' : 'Ch\u00e2telet'; }
+function applyPin(){
+  pinCalib(); if (!pinFit || !pinCtr0) return;
+  Object.keys(zones).forEach(c => { const z = zones[c]; if (z.com0 === undefined) z.com0 = z.com; });
+  if (pinPt){
+    const est = (x, y) => clamp(Math.round(pinFit.a + pinFit.b * Math.hypot(x - pinPt.x, y - pinPt.y)), 2, 120);
+    Object.keys(zones).forEach(c => { if (zctr[c]) zones[c].com = est(zctr[c].x, zctr[c].y); });
+    units.forEach(u => { if (u.interp){ const ct = unitCtr(u); u.vals.com = est(ct.x, ct.y); } });
+  } else {
+    Object.keys(zones).forEach(c => { const z = zones[c]; if (z.com0 !== undefined) z.com = z.com0; });
+    makeUnits(); renderUnits();
+  }
+  $('#ctrName').textContent = ctrLabel();
+  $('#pinHint').hidden = !pinPt;
+  paintAll();
+}
+function syncPin(){
+  pinCalib(); if (!pinCtr0) return;
+  const svg = $('#map');
+  let g = $('#ping');
+  if (!g){
+    g = document.createElementNS(NS, 'g'); g.id = 'ping';
+    g.innerHTML = '<circle r="14" class="pring"/><circle r="5.5" class="pdot"/><circle r="26" fill="transparent"/>';
+    svg.appendChild(g);
+    g.addEventListener('pointerdown', ev => {
+      ev.stopPropagation(); ev.preventDefault(); hideTip();
+      const move = e => { const p = svgPt(e); pinPt = { x: p.x, y: p.y }; g.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')'); };
+      const up = e => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
+        const p = svgPt(e); pinPt = { x: p.x, y: p.y }; applyPin(); };
+      window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+    });
+  }
+  const c = pinPt || pinCtr0;
+  g.setAttribute('transform', 'translate(' + c.x + ' ' + c.y + ')');
+}
+function toggleCmp(code){
+  const i = S.cmp.indexOf(code);
+  if (i >= 0) S.cmp.splice(i, 1);
+  else { if (S.cmp.length >= 3) S.cmp.shift(); S.cmp.push(code); }
+  document.body.classList.toggle('cmp', S.cmp.length >= 2);
+  paintAll();
+}
+function renderCompare(){
+  const g = $('#cmpgrid'); if (!g) return;
+  document.body.classList.toggle('cmp', S.cmp.length >= 2);
+  if (S.cmp.length < 2){ g.innerHTML = ''; return; }
+  g.style.gridTemplateColumns = 'repeat(' + S.cmp.length + ',1fr)';
+  const P = PAL[theme].layers;
+  g.innerHTML = S.cmp.map((c, i) => {
+    const z = zones[c]; if (!z) return '';
+    const price = S.mode === 'achat' ? fmt(z.b) + ' \u20ac/m\u00b2' : rEff(z).toFixed(1).replace('.', ',') + ' \u20ac/m\u00b2/mois';
+    return '<div class="cmpcol" style="--cc:' + CMPCOL[i] + '">'
+      + '<h3>' + z.n + '<button class="cx" data-cmp="' + c + '" title="Retirer">\u2715</button></h3>'
+      + '<div class="kv"><span>Prix</span><b>' + price + '</b></div>'
+      + '<div class="kv"><span>Surface</span><b>' + Math.round(surfOf(z)) + ' m\u00b2</b></div>'
+      + '<div class="kv"><span>' + ctrLabel() + '</span><b>~' + Math.round(z.com) + ' min</b></div>'
+      + '<div class="kv"><span>Score</span><b>' + Math.round(qualOf(z)) + '/100</b></div>'
+      + bar('S\u00e9cu', z.saf, P.saf) + bar('\u00c9coles', z.sch, P.sch) + bar('Parcs', z.par, P.par) + bar('Transp', z.tra, P.tra) + bar('Culture', z.cul, P.cul) + bar('Dynam. ' + dynTxt(z, 1), z.dyn, P.dyn)
+      + '</div>';
+  }).join('');
+  g.querySelectorAll('.cx').forEach(b => b.addEventListener('click', () => toggleCmp(b.dataset.cmp)));
+}
+function syncCmp(){
+  const svg = $('#map');
+  let g = $('#cmpg');
+  if (!g){ g = document.createElementNS(NS, 'g'); g.id = 'cmpg'; g.setAttribute('pointer-events', 'none'); svg.appendChild(g); }
+  let h = '';
+  S.cmp.forEach((c, i) => {
+    const sel = units.filter(u => u.code === c && u.el);
+    if (!sel.length) return;
+    const ps = sel.map(u => '<path d="' + u.el.getAttribute('d') + '"/>').join('');
+    h += '<g fill="none" stroke="' + (theme === 'dark' ? '#000000' : '#FFFFFF') + '" stroke-width="4.6" opacity="0.85" stroke-linejoin="round">' + ps + '</g>';
+    h += '<g fill="none" class="ants" stroke="' + CMPCOL[i] + '" stroke-width="2.4" stroke-dasharray="7 5" stroke-linejoin="round">' + ps + '</g>';
+  });
+  g.innerHTML = h;
+}
+function cmpBtn(code){
+  const i = S.cmp.indexOf(code);
+  return '<button class="cmpbtn' + (i >= 0 ? ' in' : '') + '"' + (i >= 0 ? ' style="--cc:' + CMPCOL[i] + '"' : '') + ' data-cmp="' + code + '">' + (i >= 0 ? '\u2713 comp.' : '+ comp.') + '</button>';
+}
+function syncSel(){
+  const svg = $('#map');
+  let g = $('#selg');
+  if (!g){ g = document.createElementNS(NS, 'g'); g.id = 'selg'; g.setAttribute('pointer-events', 'none'); svg.appendChild(g); }
+  let h = '';
+  if (S.selCode){
+    const sel = units.filter(u => u.code === S.selCode && u.el);
+    if (sel.length){
+      const cas = theme === 'dark' ? '#000000' : '#FFFFFF';
+      const ant = theme === 'dark' ? '#00FFA3' : '#0B1220';
+      const ps = sel.map(u => '<path d="' + u.el.getAttribute('d') + '"/>').join('');
+      h += '<g fill="none" stroke="' + cas + '" stroke-width="5" opacity="0.85" stroke-linejoin="round">' + ps + '</g>';
+      h += '<g fill="none" class="ants" stroke="' + ant + '" stroke-width="2.2" stroke-dasharray="7 5" stroke-linejoin="round">' + ps + '</g>';
+    }
+  }
+  g.innerHTML = h;
+}
+function tip(ev, u){
+  const t = $('#tip'); t.style.display = 'block';
+  t.style.left = Math.min(ev.clientX + 14, innerWidth - 280) + 'px';
+  t.style.top = (ev.clientY + 14) + 'px';
+  const z = zones[u.code], v = u.vals, L = PAL[theme].layers;
+  const price = S.mode === 'achat' ? fmt(v.b) + ' \u20ac/m\u00b2' : rEff(v).toFixed(1).replace('.', ',') + ' \u20ac/m\u00b2/mois';
+  t.innerHTML = '<strong>' + z.n + (u.sect ? ' \u00b7 ' + u.sect : '') + '</strong>' + (z.v ? '' : ' <span class="est">~estim.</span>') + (u.interp ? ' <span class="mut">(interpol\u00e9)</span>' : '') + '<br>' + price + ' \u00b7 <b>' + Math.round(surfOf(v)) + ' m\u00b2</b> possibles \u00b7 score ' + Math.round(qualOf(v)) + '<br><span class="mut">~' + Math.round(v.com) + ' min ' + ctrLabel() + ' \u00b7 ' + z.lig + '</span>' + (S.mode === 'louer' && z.enc ? '<br><span class="ok">\ud83d\udd12 loyers encadr\u00e9s</span>' : '')
+    + '<div style="margin-top:7px">' + bar('S\u00e9curit\u00e9', v.saf, L.saf) + bar('\u00c9coles', v.sch, L.sch) + bar('Parcs', v.par, L.par) + bar('Transports', v.tra, L.tra) + bar('Culture', v.cul, L.cul) + bar('Dynamique ' + dynTxt(z, 1), v.dyn, L.dyn) + '</div>';
+}
+function hideTip(){ $('#tip').style.display = 'none'; }
+// ---------- geo loading ----------
+function eachRing(g, cb){ if (g.type === 'Polygon') cb(g.coordinates[0]);
+  else if (g.type === 'MultiPolygon') g.coordinates.forEach(p => cb(p[0])); }
+async function j(u){ const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); }
+function mockGeo(){ const fs = [], cols = 13;
+  D.zones.forEach((z, i) => { const x = (i % cols) * 10, y = Math.floor(i / cols) * 8;
+    fs.push({ code: z.c, geom: { type:'Polygon', coordinates: [[[x, -y], [x + 9.2, -y], [x + 9.2, -(y + 7.2)], [x, -(y + 7.2)], [x, -y]]] } }); });
+  return fs; }
+async function loadGeo(){
+  if (new URLSearchParams(location.search).get('mock') === '1') return mockGeo();
+  const FBH = 'https://france-geojson.gregoiredavid.fr/repo/departements/';
+  const FB = {
+    '92': FBH + '92-hauts-de-seine/communes-92-hauts-de-seine.geojson',
+    '93': FBH + '93-seine-saint-denis/communes-93-seine-saint-denis.geojson',
+    '94': FBH + '94-val-de-marne/communes-94-val-de-marne.geojson' };
+  const dep = async d => { try { return await j('https://geo.api.gouv.fr/communes?codeDepartement=' + d + '&format=geojson&geometry=contour'); } catch (e) { return await j(FB[d]); } };
+  const par = async () => { try { return await j('https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/arrondissements/exports/geojson'); } catch (e) { return await j('https://opendata.paris.fr/explore/dataset/arrondissements/download/?format=geojson'); } };
+  const res = await Promise.all([dep('92'), dep('93'), dep('94'), par()]);
+  const g92 = res[0], g93 = res[1], g94 = res[2], gp = res[3];
+  const fs = [];
+  [g92, g93, g94].forEach(g => g.features.forEach(f => { const code = f.properties.code; if (zones[code]) fs.push({ code, geom: f.geometry }); }));
+  gp.features.forEach(f => { const ar = f.properties.c_ar != null ? f.properties.c_ar : f.properties.C_AR;
+    const code = '751' + String(ar).padStart(2, '0'); if (zones[code]) fs.push({ code, geom: f.geometry }); });
+  if (!fs.length) throw new Error('empty');
+  return fs;
+}
+function project(raw){
+  const K = Math.cos(48.85 * Math.PI / 180);
+  let mnx = 1e18, mxx = -1e18, mny = 1e18, mxy = -1e18;
+  raw.forEach(f => eachRing(f.geom, r => r.forEach(([lo, la]) => {
+    const x = lo * K, y = -la;
+    if (x < mnx) mnx = x; if (x > mxx) mxx = x; if (y < mny) mny = y; if (y > mxy) mxy = y; })));
+  VW = 1000; VH = Math.ceil((mxy - mny) / (mxx - mnx) * VW);
+  const sc = VW / (mxx - mnx);
+  projP = { K: K, mnx: mnx, mny: mny, sc: sc };
+  feats = raw.map(f => { const rings = [];
+    eachRing(f.geom, r => rings.push(r.map(([lo, la]) => [(lo * K - mnx) * sc, (-la - mny) * sc])));
+    return { code: f.code, rings }; });
+  cent = feats.map(f => { const areas = f.rings.map(r => Math.abs(ringArea(r)));
+    const c = ringCentroid(f.rings[areas.indexOf(Math.max(...areas))]);
+    return { z: zones[f.code], cx: c[0], cy: c[1] }; });
+}
+// ---------- controls ----------
+function initControls(){
+  $('#crits').innerHTML = LAYERS.map(L =>
+    '<button data-c="' + L.id + '" style="--pc:' + PAL[theme].layers[L.id] + '"' + (S.crit === L.id ? ' class="on"' : '') + '>' + L.l + '</button>').join('');
+  $('#crits').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    S.crit = b.dataset.c;
+    $('#crits').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    const sw = S.crit === 'score' ? '' : 'none';
+    $('#wtitle').style.display = sw; $('#wsliders').style.display = sw;
+    if (S.base !== 'score'){ S.base = 'score'; $('#bases').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.b === 'score')); }
+    paintAll(); }));
+  $('#wsliders').innerHTML = Object.keys(S.w).map(k =>
+    '<label>' + WLBL[k] + ' <b id="wv-' + k + '">' + S.w[k] + '</b></label><input type="range" data-w="' + k + '" min="0" max="5" step="1" value="' + S.w[k] + '">').join('');
+  $('#wsliders').querySelectorAll('input').forEach(i => i.addEventListener('input', () => {
+    S.w[i.dataset.w] = +i.value; $('#wv-' + i.dataset.w).textContent = i.value; paintAll(); }));
+  $('#gran').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    S.gran = +b.dataset.g;
+    $('#gran').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    S.sel = null; makeUnits(); renderUnits(); paintAll(); }));
+  $('#bases').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    S.base = b.dataset.b;
+    $('#bases').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    paintAll(); }));
+  const setMode = m => { S.mode = m;
+    $('#m-achat').classList.toggle('on', m === 'achat');
+    $('#m-louer').classList.toggle('on', m === 'louer');
+    $('#ctl-achat').hidden = m !== 'achat';
+    $('#ctl-louer').hidden = m !== 'louer';
+    paintAll(); };
+  $('#m-achat').addEventListener('click', () => setMode('achat'));
+  $('#m-louer').addEventListener('click', () => setMode('louer'));
+  $('#budget').addEventListener('input', e => { S.budget = +e.target.value; $('#budgetV').textContent = fmt(S.budget) + ' \u20ac'; paintAll(); });
+  $('#rent').addEventListener('input', e => { S.rent = +e.target.value; $('#rentV').textContent = fmt(S.rent) + ' \u20ac/mois'; paintAll(); });
+  $('#frais').addEventListener('change', e => { S.frais = e.target.checked; paintAll(); });
+  $('#minsurf').addEventListener('input', e => { S.minSurf = +e.target.value; $('#minsurfV').textContent = S.minSurf + ' m\u00b2'; paintAll(); });
+  $('#maxcom').addEventListener('input', e => { S.maxCom = +e.target.value; $('#maxcomV').textContent = S.maxCom + ' min'; paintAll(); });
+  $('#goldenT').addEventListener('change', e => { S.golden = e.target.checked; paintAll(); });
+  $('#gopa').addEventListener('input', e => { S.gAlpha = +e.target.value / 100; $('#gopaV').textContent = e.target.value + '\u202f%'; paintAll(); });
+  $('#pAlpha').addEventListener('input', e => { S.pAlpha = +e.target.value / 100; $('#pAlphaV').textContent = e.target.value + '\u202f%'; paintAll(); });
+  $('#themeT').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('carte-theme', theme); } catch(e){}
+    $('#crits').querySelectorAll('button').forEach(b => b.style.setProperty('--pc', PAL[theme].layers[b.dataset.c]));
+    applyTheme(); });
+  $('#map').addEventListener('click', ev => { if (ev.target === $('#map') && !dragMoved) clearSel(); });
+  $('#cmpclear').addEventListener('click', () => { S.cmp = []; document.body.classList.remove('cmp'); paintAll(); });
+  $('#ctlBtn').addEventListener('click', () => document.body.classList.toggle('showctl'));
+  $('#pinReset').addEventListener('click', ev => { ev.preventDefault(); pinPt = null; applyPin(); });
+  $('#bmT').addEventListener('change', e => { S.bm = e.target.checked; renderBase(); });
+  $('#sources').textContent = 'Donn\u00e9es : ' + D.sources + ' Indices s\u00e9curit\u00e9/\u00e9coles/parcs/transports/culture : synth\u00e8se indicative (0\u2013100). Dynamique prix : indice 0\u2013100 approximatif (\u00e9volutions notaires + Grand Paris Express). Secteurs infra-communaux : interpolation g\u00e9ographique, pas des donn\u00e9es officielles. Mise \u00e0 jour : ' + D.updated + '.';
+}
+function applyTheme(){
+  document.documentElement.dataset.theme = theme;
+  $('#themeT').textContent = theme === 'dark' ? '\u2600\ufe0f' : '\ud83c\udf19';
+  $('#crits').querySelectorAll('button').forEach(b => b.style.setProperty('--pc', PAL[theme].layers[b.dataset.c]));
+  paintAll();
+}
+async function start(){
+  $('#err').hidden = true; $('#loading').hidden = false;
+  try {
+    const raw = await loadGeo();
+    project(raw);
+    makeUnits();
+    resetView();
+    renderUnits();
+    $('#loading').hidden = true;
+    paintAll();
+    loadBasemap();
+  } catch (e) {
+    $('#loading').hidden = true;
+    $('#err').hidden = false;
+  }
+}
+$('#retry').addEventListener('click', start);
+initControls();
+initZoom();
+applyTheme();
+start();
+})();
+
+</script>
+</body>
+</html>
